@@ -2,10 +2,7 @@
 
 Der Tab **„Abfahrten erstellen"** ermöglicht das Verwalten von Haltestellen, für die Abfahrtsdaten abgerufen werden sollen. Er besteht aus einer **Stationsübersicht** (links) und einem **Konfigurationsbereich** (rechts).
 
-> 🖼️ **Bild fehlt:** Screenshot des Abfahrten-Tabs mit Stationsliste und Konfigurationsbereich
-> Pfad: `Pictures/abfahrten/admin-tab-abfahrten.png`
-
-![Abfahrten-Tab](Pictures/abfahrten/admin-tab-abfahrten.png)
+<img alt='Abfahrten-Tab' src='Pictures/abfahrten/admin-tab-abfahrten.png' width="80%">
 
 ---
 
@@ -22,10 +19,7 @@ Die linke Seite zeigt alle konfigurierten Stationen in einer Liste. Jeder Eintra
 - Suchergebnisse zeigen Name und ID der gefundenen Haltestellen
 - Per Klick auf eine Station wird sie übernommen und der Dialog geschlossen
 
-> 🖼️ **Bild fehlt:** Screenshot des Stationssuche-Dialogs mit Suchergebnissen
-> Pfad: `Pictures/abfahrten/stationssuche-dialog.png`
-
-![Stationssuche-Dialog](Pictures/abfahrten/stationssuche-dialog.png)
+<img alt='Stationssuche-Dialog' src='Pictures/abfahrten/stationssuche-dialog.png' width="30%">
 
 > **Hinweis:** Wird eine Station ausgewählt, die bereits in der Liste vorhanden ist, wird sie nicht erneut hinzugefügt.
 

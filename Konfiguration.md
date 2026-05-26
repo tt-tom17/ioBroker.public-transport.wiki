@@ -2,10 +2,8 @@
 
 Der Tab **„Konfiguration"** ist in zwei Abschnitte unterteilt: **Client Konfiguration** (Dienst und Client-Name) und **Einstellungen** (Intervall, Logs, Verspätungsoffset).
 
-> 🖼️ **Bild fehlt:** Screenshot des Konfiguration-Tabs in der Admin-Oberfläche
-> Pfad: `Pictures/konfiguration/admin-tab-konfiguration.png`
 
-![Konfiguration-Tab](Pictures/konfiguration/admin-tab-konfiguration.png)
+<img alt='Konfiguration-Tab' src='Pictures/konfiguration/admin-tab-konfiguration.png' width="100%">
 
 ---
 

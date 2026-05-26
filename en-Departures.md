@@ -2,10 +2,7 @@
 
 The **"Departures"** tab manages stops for which departure data is retrieved. It consists of a **stop overview** (left) and a **configuration panel** (right).
 
-> 🖼️ **Image missing:** Screenshot of the Departures tab with stop list and configuration panel
-> Path: `Pictures/abfahrten/admin-tab-abfahrten.png`
-
-![Departures tab](Pictures/abfahrten/admin-tab-abfahrten.png)
+<img alt='Departures tab' src='Pictures/abfahrten/admin-tab-abfahrten.png' width="80%">
 
 ---
 
@@ -22,10 +19,7 @@ Click **"Add stop"** to open the station search dialog:
 - Results show the name and ID of matching stops
 - Clicking a stop selects it and closes the dialog
 
-> 🖼️ **Image missing:** Screenshot of the station search dialog with results
-> Path: `Pictures/abfahrten/stationssuche-dialog.png`
-
-![Station search dialog](Pictures/abfahrten/stationssuche-dialog.png)
+<img alt='Station search dialog' src='Pictures/abfahrten/stationssuche-dialog.png' width="30%">
 
 > **Note:** If a stop that is already in the list is selected, it will not be added again.
 

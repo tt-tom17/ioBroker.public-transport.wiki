@@ -2,10 +2,7 @@
 
 Der **public-transport** Adapter ermöglicht die Integration von Echtzeit-Fahrplaninformationen des öffentlichen Nahverkehrs in die ioBroker Smart-Home-Umgebung. Abfahrtszeiten und Verbindungen von Haltestellen verschiedener Verkehrsbetriebe in Deutschland, Österreich und weiteren Ländern können abgerufen und für Automationen genutzt werden.
 
-> 🖼️ **Bild fehlt:** Adapter-Übersicht in der ioBroker Admin-Oberfläche (Kachel mit Logo und Versionsnummer)
-> Pfad: `Pictures/home/adapter-overview.png`
-
-![Adapter-Übersicht](Pictures/home/adapter-overview.png)
+<img alt='Adapter-Übersicht' src='Pictures/home/adapter-overview.png' width="30%">
 
 ---
 

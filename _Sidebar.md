@@ -1,3 +1,12 @@
+<img alt='AdapterLogo' src='Pictures/iconAdapter.png'>  
+
+---
+
+## Adapter Version  
+[![npm](https://img.shields.io/npm/v/iobroker.public-transport.svg)](https://github.com/tt-tom17/ioBroker.public-transport/releases) ![Number of Installations](https://iobroker.live/badges/public-transport-installed.svg)
+
+---
+
 ## ioBroker.public-transport
 
 ### 🏠 Überblick

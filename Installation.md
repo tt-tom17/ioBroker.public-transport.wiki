@@ -17,13 +17,10 @@
 1. ioBroker Admin öffnen
 2. Reiter **„Adapter"** wählen
 3. Suchfeld: `public-transport` eingeben
-4. Auf **„Installieren"** klicken
+4. Auf **„Installieren (+)"** klicken
 5. Nach der Installation wird automatisch eine Instanz (`public-transport.0`) angelegt
 
-> 🖼️ **Bild fehlt:** Admin-Oberfläche mit Suchergebnis für „public-transport" und Installieren-Button
-> Pfad: `Pictures/installation/admin-install.png`
-
-![Installation über Admin](Pictures/installation/admin-install.png)
+<img alt='Installation über Admin' src='Pictures/installation/admin-install.png' width="100%" >
 
 ---
 

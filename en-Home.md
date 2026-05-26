@@ -2,10 +2,7 @@
 
 The **public-transport** adapter enables seamless integration of real-time public transportation schedule information into your ioBroker smart home environment. Retrieve departure times and connections from stops of various transport operators in Germany, Austria, and other countries, and use them for automations.
 
-> 🖼️ **Image missing:** Adapter overview in the ioBroker admin interface (tile with logo and version number)
-> Path: `Pictures/home/adapter-overview.png`
-
-![Adapter overview](Pictures/home/adapter-overview.png)
+<img alt='Adapter overview' src='Pictures/home/adapter-overview.png' width="30%">
 
 ---
 

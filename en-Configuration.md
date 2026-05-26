@@ -2,10 +2,7 @@
 
 The **"Configuration"** tab is divided into two sections: **Client Configuration** (service and client name) and **Settings** (interval, logs, delay offset).
 
-> 🖼️ **Image missing:** Screenshot of the Configuration tab in the admin interface
-> Path: `Pictures/konfiguration/admin-tab-konfiguration.png`
-
-![Configuration tab](Pictures/konfiguration/admin-tab-konfiguration.png)
+<img alt='Configuration tab' src='Pictures/konfiguration/admin-tab-konfiguration.png' width="100%">
 
 ---
 

@@ -2,8 +2,7 @@
 
 The adapter includes two ready-made widgets for [ioBroker VIS](https://github.com/ioBroker/ioBroker.vis) that display departure data and journey data directly on a dashboard. The widgets read the adapter's JSON datapoint and present the information as a clear table.
 
-> 🖼️ **Image missing:** Screenshot of the VIS widget editor with both widgets in the widget palette
-> ![Widget palette in VIS](Pictures/vis-widget-palette.png)
+<img alt='Widget-Palette in VIS 1' src='Pictures/widget/vis1-widget-palette.png' width="30%"><img alt='Widget-Palette in VIS 2' src='Pictures/widget/vis2-widget-palette.png' width="40%">
 
 ---
 
@@ -22,8 +21,7 @@ The adapter includes two ready-made widgets for [ioBroker VIS](https://github.co
 
 The widget displays departures from a stop as a tabular timetable display. The JSON datapoint of the stop serves as the data source.
 
-> 🖼️ **Image missing:** Preview of the departure table in live operation
-> ![Departure Table Widget](Pictures/widget-deptt-preview.png)
+<img alt='Abfahrtstafel-Widget' src='Pictures/widget/widget-deptt-preview.png' width="50%">
 
 ### Configuration Parameters
 
@@ -38,6 +36,8 @@ The widget displays departures from a stop as a tabular timetable display. The J
 | `remarkStatus` | Checkbox | `off` | Show status messages (blue circle) in the info column |
 | `useFilter` | Checkbox | `off` | Apply transport mode filter from the adapter configuration |
 
+<img alt='Abfahrtstafel-Widget-Einstellungen' src='Pictures/widget/widget-deptt-setting.png' width="30%">
+
 ### Displayed Columns
 
 | Column | Content |
@@ -49,6 +49,8 @@ The widget displays departures from a stop as a tabular timetable display. The J
 | Info | Only when remarks are enabled: icon for hint, warning, or status |
 
 > Clicking an icon in the Info column opens a popup with the full hint text.
+
+<img alt='Abfahrtstafel-Widget-Remarks' src='Pictures/widget/widget-deptt-remarks.png' width="30%">
 
 ### Remarks (Info Column)
 
@@ -70,8 +72,7 @@ When at least one of the three remark options is enabled, the Info column appear
 
 The widget displays connection options between two stops as a tabular overview. The JSON datapoint of the journey serves as the data source.
 
-> 🖼️ **Image missing:** Preview of the connections table in live operation
-> ![Connections Table Widget](Pictures/widget-connections-preview.png)
+<img alt='Verbindungstabelle-Widget' src='Pictures/widget/widget-connections-preview.png' width="50%" height="50%">
 
 ### Configuration Parameters
 
@@ -81,6 +82,8 @@ The widget displays connection options between two stops as a tabular overview. 
 | `oidConnections` | Object ID | — | JSON datapoint of the journey, e.g. `public-transport.0.Journeys.{id}.json` |
 | `maxConnections` | Number (1–50) | `10` | Maximum number of connections to display |
 | `showClockConn` | Checkbox | `off` | Show current time in the header |
+
+<img alt='Verbindungstabelle-Widget-Einstellungen' src='Pictures/widget/widget-connections-setting.png' width="30%">
 
 ### Displayed Columns
 
@@ -96,6 +99,8 @@ The widget displays connection options between two stops as a tabular overview. 
 | Info | Icons for hints, warnings, and status messages |
 
 > Clicking a table row opens a modal with the individual journey legs, including intermediate stops, platform information, and walking distances.
+
+<img alt='Verbindungstabelle-Widget-Modal' src='Pictures/widget/widget-connections-modal.png' width="50%">
 
 ### Journey Detail Modal
 

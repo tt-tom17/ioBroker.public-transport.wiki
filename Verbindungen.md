@@ -1,11 +1,8 @@
 # Verbindungen
 
-Der Tab **„Verbindungen erstellen"** ermöglicht das Konfigurieren von Verbindungsabfragen zwischen zwei Stationen. Er besteht aus einer **Verbindungsübersicht** (links) und einem **Konfigurationsbereich** (rechts).
+Der Tab **„Verbindungen erstellen"** ermöglicht das Konfigurieren von Verbindungsabfragen zwischen zwei Stationen. Er besteht aus einer **Verbindungsübersicht** (links) und einem **Konfigurationsbereich** (rechts).`
 
-> 🖼️ **Bild fehlt:** Screenshot des Verbindungen-Tabs mit Verbindungsliste und Konfigurationsbereich
-> Pfad: `Pictures/verbindungen/admin-tab-verbindungen.png`
-
-![Verbindungen-Tab](Pictures/verbindungen/admin-tab-verbindungen.png)
+<img alt='Verbindungen-Tab' src='Pictures/verbindungen/admin-tab-verbindungen.png' width="70%">
 
 ---
 

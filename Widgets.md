@@ -2,14 +2,13 @@
 
 Der Adapter enthält zwei fertige Widgets für [ioBroker VIS](https://github.com/ioBroker/ioBroker.vis), die Abfahrtsdaten und Verbindungsdaten direkt auf einem Dashboard anzeigen. Die Widgets lesen den jeweiligen JSON-Datenpunkt des Adapters und stellen die Informationen als übersichtliche Tabelle dar.
 
-> 🖼️ **Bild fehlt:** Screenshot des Widget-Editors in VIS mit beiden Widgets in der Widget-Palette
-> ![Widget-Palette in VIS](Pictures/vis-widget-palette.png)
+<img alt='Widget-Palette in VIS 1' src='Pictures/widget/vis1-widget-palette.png' width="30%"><img alt='Widget-Palette in VIS 2' src='Pictures/widget/vis2-widget-palette.png' width="40%">
 
 ---
 
 ## Voraussetzungen
 
-- ioBroker VIS-Adapter (VIS 1.x)
+- ioBroker VIS-Adapter (VIS 1.x) oder (VIS 2)
 - Mindestens eine konfigurierte Station oder Verbindung im public-transport-Adapter
 
 ---
@@ -22,8 +21,7 @@ Der Adapter enthält zwei fertige Widgets für [ioBroker VIS](https://github.com
 
 Das Widget zeigt Abfahrten einer Station als tabellarische Fahrplananzeige. Als Datenquelle dient der JSON-Datenpunkt der Station.
 
-> 🖼️ **Bild fehlt:** Vorschau der Abfahrtstafel im Live-Betrieb
-> ![Abfahrtstafel-Widget](Pictures/widget-deptt-preview.png)
+<img alt='Abfahrtstafel-Widget' src='Pictures/widget/widget-deptt-preview.png' width="50%">
 
 ### Konfigurationsparameter
 
@@ -38,6 +36,8 @@ Das Widget zeigt Abfahrten einer Station als tabellarische Fahrplananzeige. Als 
 | `remarkStatus` | Checkbox | `aus` | Statusmeldungen (blauer Kreis) in der Info-Spalte anzeigen |
 | `useFilter` | Checkbox | `aus` | Verkehrsmittelfilter aus der Adapter-Konfiguration übernehmen |
 
+<img alt='Abfahrtstafel-Widget-Einstellungen' src='Pictures/widget/widget-deptt-setting.png' width="30%">
+
 ### Angezeigte Spalten
 
 | Spalte | Inhalt |
@@ -49,6 +49,8 @@ Das Widget zeigt Abfahrten einer Station als tabellarische Fahrplananzeige. Als 
 | Info | Nur bei aktivierten Remarks: Icon für Hinweis, Warnung oder Status |
 
 > Klick auf ein Icon in der Info-Spalte öffnet ein Popup mit dem vollständigen Hinweistext.
+
+<img alt='Abfahrtstafel-Widget-Remarks' src='Pictures/widget/widget-deptt-remarks.png' width="30%">
 
 ### Remarks (Info-Spalte)
 
@@ -70,8 +72,7 @@ Wenn mindestens eine der drei Remark-Optionen aktiviert ist, erscheint die Info-
 
 Das Widget zeigt Verbindungsoptionen zwischen zwei Stationen als tabellarische Übersicht. Als Datenquelle dient der JSON-Datenpunkt der Verbindung.
 
-> 🖼️ **Bild fehlt:** Vorschau der Verbindungstabelle im Live-Betrieb
-> ![Verbindungstabelle-Widget](Pictures/widget-connections-preview.png)
+<img alt='Verbindungstabelle-Widget' src='Pictures/widget/widget-connections-preview.png' width="50%" height="50%">
 
 ### Konfigurationsparameter
 
@@ -81,6 +82,8 @@ Das Widget zeigt Verbindungsoptionen zwischen zwei Stationen als tabellarische �
 | `oidConnections` | Objekt-ID | — | JSON-Datenpunkt der Verbindung, z.B. `public-transport.0.Journeys.{id}.json` |
 | `maxConnections` | Zahl (1–50) | `10` | Maximale Anzahl angezeigter Verbindungen |
 | `showClockConn` | Checkbox | `aus` | Aktuelle Uhrzeit im Header anzeigen |
+
+<img alt='Verbindungstabelle-Widget-Einstellungen' src='Pictures/widget/widget-connections-setting.png' width="30%">
 
 ### Angezeigte Spalten
 
@@ -96,6 +99,8 @@ Das Widget zeigt Verbindungsoptionen zwischen zwei Stationen als tabellarische �
 | Info | Icons für Hinweise, Warnungen und Statusmeldungen |
 
 > Klick auf eine Tabellenzeile öffnet ein Modal mit den einzelnen Fahrtabschnitten (Legs), inklusive Zwischenstopps, Gleisinformationen und Fußwegdistanzen.
+
+<img alt='Verbindungstabelle-Widget-Modal' src='Pictures/widget/widget-connections-modal.png' width="50%">
 
 ### Verbindungsdetail-Modal
 

@@ -2,10 +2,7 @@
 
 The **"Journeys"** tab manages point-to-point connection queries between two stops. It consists of a **journey overview** (left) and a **configuration panel** (right).
 
-> 🖼️ **Image missing:** Screenshot of the Journeys tab with journey list and configuration panel
-> Path: `Pictures/verbindungen/admin-tab-verbindungen.png`
-
-![Journeys tab](Pictures/verbindungen/admin-tab-verbindungen.png)
+<img alt='Journeys tab' src='Pictures/verbindungen/admin-tab-verbindungen.png' width="70%">
 
 ---
 
