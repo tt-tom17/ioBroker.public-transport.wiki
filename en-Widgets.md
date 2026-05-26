@@ -153,3 +153,7 @@ Example: `public-transport.0.Journeys.home_work.json`
 - [Configure Departures](en-Departures)
 - [Configure Journeys](en-Journeys)
 - [Datapoints Reference](en-Datapoints)
+
+---
+
+[Home](en-Home)

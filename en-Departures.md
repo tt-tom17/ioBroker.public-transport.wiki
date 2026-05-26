@@ -164,3 +164,7 @@ Disabled products are filtered out during queries and not stored as datapoints.
 - [Configuration](en-Configuration) — Set profile and polling interval
 - [Datapoints](en-Datapoints) — All datapoints of a stop in detail
 - [NSPanel Integration](en-NSPanel) — Set up NSPanel channel
+
+---
+
+[Home](en-Home)

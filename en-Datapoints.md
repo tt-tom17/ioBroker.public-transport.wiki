@@ -313,3 +313,7 @@ public-transport.0.Journeys.home_work.Journey_00.Leg_01.Distance  ← walking le
 - [Departures](en-Departures) — Stop configuration in the admin tab
 - [Journeys](en-Journeys) — Journey configuration in the admin tab
 - [NSPanel Integration](en-NSPanel) — Additional datapoints for NSPanel
+
+---
+
+[Home](en-Home)

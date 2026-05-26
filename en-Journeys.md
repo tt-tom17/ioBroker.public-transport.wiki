@@ -117,3 +117,7 @@ The available transport modes and their display are identical to those on the [D
 - [Configuration](en-Configuration) — Set profile and polling interval
 - [Datapoints](en-Datapoints) — All datapoints of a journey in detail
 - [NSPanel Integration](en-NSPanel) — Set up NSPanel channel
+
+---
+
+[Home](en-Home)

@@ -99,3 +99,7 @@ This client is also initialised with throttling enabled.
 - [Configuration](en-Configuration) — Select service and profile
 - [Departures](en-Departures) — Available products per profile
 - [Datapoints](en-Datapoints) — What data the adapter stores
+
+---
+
+[Home](en-Home)

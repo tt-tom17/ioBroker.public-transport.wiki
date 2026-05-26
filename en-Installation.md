@@ -52,3 +52,7 @@ After installation the adapter starts automatically and shows status **"yellow"*
 - [Configuration](en-Configuration) — Select service, set polling interval
 - [Departures](en-Departures) — Add your first stop
 - [Journeys](en-Journeys) — Set up a journey query
+
+---
+
+[Home](en-Home)

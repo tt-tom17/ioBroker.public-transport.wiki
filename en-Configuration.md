@@ -102,3 +102,7 @@ The following fields exist in the adapter configuration but are not accessible v
 
 - **Profile ↔ Departures/Journeys:** After changing the profile, existing stops and journeys may need to be reconfigured since the available transport modes change. The adapter does not automatically delete existing datapoints.
 - **Query interval ↔ Polling:** All active stops and journeys are queried in the same cycle. With many configurations and a short interval, API requests may be issued frequently.
+
+---
+
+[Home](en-Home)
