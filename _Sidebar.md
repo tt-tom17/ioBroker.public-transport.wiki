@@ -30,3 +30,6 @@
 
 ### ❓ Hilfe
 - [FAQ](FAQ)
+
+### Translation
+[🇬🇧 English documentation](en-Home)
