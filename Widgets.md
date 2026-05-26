@@ -8,7 +8,7 @@ Der Adapter enthält zwei fertige Widgets für [ioBroker VIS](https://github.com
 
 ## Voraussetzungen
 
-- ioBroker VIS-Adapter (VIS 1.x) oder (VIS 2)
+- ioBroker VIS-Adapter (VIS 1.x oder VIS 2)
 - Mindestens eine konfigurierte Station oder Verbindung im public-transport-Adapter
 
 ---
