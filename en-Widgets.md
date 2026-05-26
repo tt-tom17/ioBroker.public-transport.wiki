@@ -8,7 +8,7 @@ The adapter includes two ready-made widgets for [ioBroker VIS](https://github.co
 
 ## Prerequisites
 
-- ioBroker VIS adapter (VIS 1.x)
+- ioBroker VIS adapter (VIS 1.x or VIS 2)
 - At least one configured stop or journey in the public-transport adapter
 
 ---
