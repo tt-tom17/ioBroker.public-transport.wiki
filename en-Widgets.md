@@ -98,13 +98,13 @@ The widget displays connection options between two stops as a tabular overview. 
 | Transfers | Number of transfers |
 | Info | Icons for hints, warnings, and status messages |
 
-> Clicking a table row opens a modal with the individual journey legs, including intermediate stops, platform information, and walking distances.
+> Clicking a table row opens a popup with the individual journey legs, including intermediate stops, platform information, and walking distances.
 
 <img alt='Verbindungstabelle-Widget-Modal' src='Pictures/widget/widget-connections-modal.png' width="50%">
 
-### Journey Detail Modal
+### Journey Detail Popup
 
-The modal shows per leg:
+The popup shows per leg:
 - Transport mode icon with line name and direction
 - Departure time and platform (including delay)
 - Arrival time and platform (including delay)
