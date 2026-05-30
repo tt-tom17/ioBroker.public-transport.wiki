@@ -45,7 +45,7 @@ Das Widget zeigt Abfahrten einer Station als tabellarische Fahrplananzeige. Als 
 | Zeit | Tatsächliche Abfahrtszeit (Echtzeit) |
 | Linie / Ziel | Linienname mit farbigem Icon + Fahrtrichtung |
 | Verspätung | Abweichung in Minuten; „pünktlich" wenn kein Verzug |
-| Gleis | Abfahrtsgleis oder -kante; bei Gleisänderung farblich hervorgehoben |
+| Gleis | Abfahrtsgleis oder -steig; bei Änderung farblich hervorgehoben |
 | Info | Nur bei aktivierten Remarks: Icon für Hinweis, Warnung oder Status |
 
 > Klick auf ein Icon in der Info-Spalte öffnet ein Popup mit dem vollständigen Hinweistext.
@@ -98,13 +98,13 @@ Das Widget zeigt Verbindungsoptionen zwischen zwei Stationen als tabellarische �
 | Umstiege | Anzahl der Umstiege |
 | Info | Icons für Hinweise, Warnungen und Statusmeldungen |
 
-> Klick auf eine Tabellenzeile öffnet ein Modal mit den einzelnen Fahrtabschnitten (Legs), inklusive Zwischenstopps, Gleisinformationen und Fußwegdistanzen.
+> Klick auf eine Tabellenzeile öffnet ein Popup mit den einzelnen Fahrtabschnitten (Legs), inklusive Zwischenstopps, Gleisinformationen und Fußwegdistanzen.
 
 <img alt='Verbindungstabelle-Widget-Modal' src='Pictures/widget/widget-connections-modal.png' width="50%">
 
-### Verbindungsdetail-Modal
+### Verbindungsdetail-Popup
 
-Das Modal zeigt pro Fahrtabschnitt:
+Das Popup zeigt pro Fahrtabschnitt:
 - Verkehrsmittel-Icon mit Linienname und Fahrtrichtung
 - Abfahrtszeit und -gleis (inkl. Verspätung)
 - Ankunftszeit und -gleis (inkl. Verspätung)
