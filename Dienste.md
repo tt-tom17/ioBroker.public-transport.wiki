@@ -12,7 +12,7 @@ Der Adapter unterstützt drei verschiedene Transportdienste (Backends), die übe
 | HAFAS – ÖBB | `hafas:oebb` | `hafas-client` | Österreich |
 | HAFAS – VBN | `hafas:vbn` | `hafas-client` | Bremen/Niedersachsen |
 | Deutsche Bahn (Vendo) | `vendo:db` | `db-vendo-client` | Deutschland |
-| MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | International |
+| MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | DE & Europa |
 
 ---
 
@@ -76,6 +76,8 @@ Auch dieser Client wird mit aktiviertem Throttling initialisiert.
 
 **Besonderheit:** `enrichStations` ist deaktiviert, um das automatische Nachladen der DB-Haltestellendatenbank zu vermeiden.
 
+Auch dieser Client wird mit aktiviertem Throttling (`withThrottling`) initialisiert, um die Rate der API-Anfragen zu begrenzen.
+
 **Verfügbare Verkehrsmittel:** nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram
 
 > **Hinweis:** Transitous ist ein community-Dienst. Verfügbarkeit und Datenqualität können je nach Region variieren. Für Deutschland und Österreich liefern die dedizierten HAFAS- oder Vendo-Profile in der Regel zuverlässigere Ergebnisse.
@@ -90,7 +92,7 @@ Auch dieser Client wird mit aktiviertem Throttling initialisiert.
 | Österreich (ÖBB, Wiener Linien, etc.) | `hafas:oebb` |
 | Bremen und Niedersachsen | `hafas:vbn` |
 | Deutschlandweiter Fernverkehr (ICE/IC/RE/RB) | `vendo:db` |
-| Internationaler Verkehr / andere Länder | `motis:compat` |
+| DE & Europa / andere Länder | `motis:compat` |
 
 ---
 

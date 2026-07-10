@@ -115,12 +115,27 @@ Der Ordner der Verbindung trägt als `name` den **Verbindungsnamen** aus der Kon
 
 Unter `Journeys.{journeyId}.StationFrom` und `StationTo` werden die vollständigen Stationsdaten der Start- und Zielstation der gesamten Verbindung gespeichert (einmalig pro Verbindungs-ID, nicht je Verbindungsoption).
 
+> **Hinweis:** Diese Datenpunkte werden **kleingeschrieben** angelegt (`json`, `name`, `type`, `id`) — anders als bei den Leg-Stationen (`StationFrom`/`StationTo` innerhalb eines Legs), die großgeschrieben sind. Auf Journey-Ebene gibt es **kein** `Platform`/`PlatformPlanned`.
+
 | Datenpunkt | Typ | Beschreibung |
 |-----------|-----|--------------|
-| `JSON` | string (json) | Rohdaten der Station |
-| `Name` | string | Stationsname |
-| `Type` | string | Stationstyp (z.B. `station`, `stop`) |
-| `ID` | string | Stations-ID |
+| `json` | string (json) | Rohdaten der Station |
+| `name` | string | Stationsname |
+| `type` | string | Stationstyp (z.B. `station`, `stop`) |
+| `id` | string | Stations-ID |
+| `Location.latitude` | number | Breitengrad der Station |
+| `Location.longitude` | number | Längengrad der Station |
+
+Ist die Station vom Typ `station`, werden zusätzlich die zugehörigen Haltepunkte als Teilbaum `stops00`, `stops01`, … angelegt:
+
+| Datenpunkt | Typ | Beschreibung |
+|-----------|-----|--------------|
+| `stops00.name` | string | Name des Haltepunkts |
+| `stops00.id` | string | ID des Haltepunkts |
+| `stops00.type` | string | Typ des Haltepunkts |
+| `stops00.Location.latitude` | number | Breitengrad des Haltepunkts |
+| `stops00.Location.longitude` | number | Längengrad des Haltepunkts |
+| `stops00.Products.*` | boolean | Verfügbare Produkte je Haltepunkt (`suburban`, `subway`, `tram`, `bus`, `ferry`, `express`, `regional`, `regionalexpress`, `national`, `nationalexpress`) |
 
 ---
 
@@ -171,12 +186,16 @@ Für **reguläre Teilstrecken** (kein Fußweg) stehen folgende States zur Verfü
 | `DepartureOnTime` | boolean | indicator | Abfahrt pünktlich? |
 | `Reachable` | boolean | indicator | Umstieg erreichbar? |
 
-Für **Fußwege** (`walking = true`) stehen **nur** folgende States zur Verfügung:
+> **Hinweis:** Die Delay-States eines Legs (`DepartureDelayed`/`DepartureOnTime`, `ArrivalDelayed`/`ArrivalOnTime`) wenden den konfigurierten **Delay-Offset nicht** an (Schwelle 0 Sekunden) — sie sind also bereits bei jeder Verspätung > 0 aktiv. Dies unterscheidet sich von den Departures- und Journey-Summary-States, die den Offset berücksichtigen.
+
+Für **Fußwege** (`walking = true`) stehen als **direkte** States nur folgende zur Verfügung:
 
 | Datenpunkt | Typ | Rolle | Beschreibung |
 |-----------|-----|-------|--------------|
 | `json` | string | json | Rohdaten des Fußwegs |
 | `Distance` | number | value.distance | Distanz in Metern |
+
+> **Hinweis:** Zusätzlich zu diesen direkten States wird auch bei Fußwegen ein `StationFrom`-Channel (`JSON`/`Name`/`Type`/`ID`/`Platform`/`PlatformPlanned`) angelegt. Nur `StationTo`, `Line`, `Remarks` sowie die Ankunfts-/Abfahrts-States entfallen bei Fußwegen.
 
 #### StationFrom / StationTo (innerhalb eines Legs)
 
@@ -283,8 +302,11 @@ public-transport.0.Journeys.home_work
 public-transport.0.Journeys.home_work.json
 public-transport.0.Journeys.home_work.enabled
 public-transport.0.Journeys.home_work.countJourneys
-public-transport.0.Journeys.home_work.StationFrom.Name
-public-transport.0.Journeys.home_work.StationTo.Name
+public-transport.0.Journeys.home_work.StationFrom.json
+public-transport.0.Journeys.home_work.StationFrom.name
+public-transport.0.Journeys.home_work.StationFrom.id
+public-transport.0.Journeys.home_work.StationFrom.Location.latitude
+public-transport.0.Journeys.home_work.StationTo.name
 public-transport.0.Journeys.home_work.Journey_00.Arrival
 public-transport.0.Journeys.home_work.Journey_00.ArrivalPlanned
 public-transport.0.Journeys.home_work.Journey_00.ArrivalDelay

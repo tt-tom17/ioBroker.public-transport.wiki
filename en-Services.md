@@ -12,7 +12,7 @@ The adapter supports three different transport service backends, selected via th
 | HAFAS – ÖBB | `hafas:oebb` | `hafas-client` | Austria |
 | HAFAS – VBN | `hafas:vbn` | `hafas-client` | Bremen/Lower Saxony |
 | Deutsche Bahn (Vendo) | `vendo:db` | `db-vendo-client` | Germany |
-| MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | International |
+| MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | Germany & Europe |
 
 ---
 
@@ -76,6 +76,8 @@ This client is also initialised with throttling enabled.
 
 **Special feature:** `enrichStations` is disabled to avoid automatically loading the DB stop database.
 
+This client is also initialised with throttling enabled (`withThrottling`) to limit the rate of API requests.
+
 **Available products:** nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram
 
 > **Note:** Transitous is a community service. Availability and data quality may vary by region. For Germany and Austria, the dedicated HAFAS or Vendo profiles generally provide more reliable results.
@@ -90,7 +92,7 @@ This client is also initialised with throttling enabled.
 | Austria (ÖBB, Wiener Linien, etc.) | `hafas:oebb` |
 | Bremen and Lower Saxony | `hafas:vbn` |
 | Germany-wide long-distance (ICE/IC/RE/RB) | `vendo:db` |
-| International / other countries | `motis:compat` |
+| Germany & Europe / other countries | `motis:compat` |
 
 ---
 

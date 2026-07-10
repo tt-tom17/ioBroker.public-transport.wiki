@@ -16,7 +16,7 @@ Der Tab **„Konfiguration"** ist in zwei Abschnitte unterteilt: **Client Konfig
 | Typ | Dropdown (Einzelauswahl) |
 | Standard | `HAFAS - VBB (Berlin/Brandenburg)` |
 
-**Wichtig:** Service-Typ und Profil werden in einem einzigen Dropdown kombiniert gespeichert. Die Auswahl legt gleichzeitig fest, welche API verwendet wird und welche Verkehrsmittel verfügbar sind.
+**Wichtig:** Service-Typ und Profil werden intern getrennt gespeichert (als eigene Felder `serviceType` und `profile`), aber über ein einziges kombiniertes Dropdown ausgewählt. Der kombinierte Wert (z.B. `hafas:vbb`) ist nur die Anzeige in der UI. Die Auswahl legt gleichzeitig fest, welche API verwendet wird und welche Verkehrsmittel verfügbar sind.
 
 | Anzeigeoption | Interner Wert | Dienst | Profil |
 |---------------|---------------|--------|--------|
@@ -80,7 +80,7 @@ Wenn aktiviert, werden detaillierte Info-Logs (z.B. Meldungen über jede einzeln
 
 Definiert die Toleranz für die Anzeige von Pünktlichkeit. Eine Abfahrt gilt noch als **pünktlich** (`DepartureOnTime = true`), wenn die Verspätung unterhalb des Offsets liegt.
 
-**Beispiel:** Bei `delayOffset = 2` gilt eine Abfahrt mit 1 Minute Verspätung als pünktlich. Erst ab 2 Minuten wird `DepartureDelayed = true` gesetzt.
+**Beispiel:** Bei `delayOffset = 2` gilt eine Abfahrt mit 1 Minute Verspätung als pünktlich. Bei exakt 2:00 Minuten gilt sie weiterhin als pünktlich; erst bei **mehr als** 2 Minuten (> 120 s) wird `DepartureDelayed = true` gesetzt.
 
 Die Datenpunkte `DepartureDelayed` und `DepartureOnTime` (bei Stationen) sowie die entsprechenden Felder bei Verbindungen werden auf Basis dieses Wertes berechnet.
 

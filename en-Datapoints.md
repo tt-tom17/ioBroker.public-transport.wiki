@@ -115,12 +115,27 @@ The journey folder uses the **journey name** from the configuration as its `name
 
 Under `Journeys.{journeyId}.StationFrom` and `StationTo`, the full station data for the start and destination of the overall journey are stored (once per journey ID, not per option).
 
+> **Note:** These datapoints are created in **lowercase** (`json`, `name`, `type`, `id`) — unlike the per-leg stations (`StationFrom`/`StationTo` within a leg), which are capitalised. At journey level there is **no** `Platform`/`PlatformPlanned`.
+
 | Datapoint | Type | Description |
 |----------|------|-------------|
-| `JSON` | string (json) | Raw station data |
-| `Name` | string | Station name |
-| `Type` | string | Station type (e.g. `station`, `stop`) |
-| `ID` | string | Station ID |
+| `json` | string (json) | Raw station data |
+| `name` | string | Station name |
+| `type` | string | Station type (e.g. `station`, `stop`) |
+| `id` | string | Station ID |
+| `Location.latitude` | number | Latitude of the station |
+| `Location.longitude` | number | Longitude of the station |
+
+If the station is of type `station`, the associated stop points are additionally created as the subtree `stops00`, `stops01`, …:
+
+| Datapoint | Type | Description |
+|----------|------|-------------|
+| `stops00.name` | string | Name of the stop point |
+| `stops00.id` | string | ID of the stop point |
+| `stops00.type` | string | Type of the stop point |
+| `stops00.Location.latitude` | number | Latitude of the stop point |
+| `stops00.Location.longitude` | number | Longitude of the stop point |
+| `stops00.Products.*` | boolean | Available products per stop point (`suburban`, `subway`, `tram`, `bus`, `ferry`, `express`, `regional`, `regionalexpress`, `national`, `nationalexpress`) |
 
 ---
 
@@ -171,12 +186,16 @@ For **regular legs** (not walking):
 | `DepartureOnTime` | boolean | indicator | Departure on time? |
 | `Reachable` | boolean | indicator | Transfer reachable? |
 
-For **walking legs** (`walking = true`), **only** these states are available:
+> **Note:** A leg's delay states (`DepartureDelayed`/`DepartureOnTime`, `ArrivalDelayed`/`ArrivalOnTime`) do **not** apply the configured **delay offset** (threshold 0 seconds) — they are therefore already active for any delay > 0. This differs from the Departures and Journey-Summary states, which do take the offset into account.
+
+For **walking legs** (`walking = true`), only these **direct** states are available:
 
 | Datapoint | Type | Role | Description |
 |----------|------|------|-------------|
 | `json` | string | json | Raw walking leg data |
 | `Distance` | number | value.distance | Distance in meters |
+
+> **Note:** In addition to these direct states, a `StationFrom` channel (`JSON`/`Name`/`Type`/`ID`/`Platform`/`PlatformPlanned`) is created for walking legs as well. Only `StationTo`, `Line`, `Remarks` and the arrival/departure states are omitted for walking legs.
 
 #### StationFrom / StationTo (within a leg)
 
@@ -283,8 +302,11 @@ public-transport.0.Journeys.home_work
 public-transport.0.Journeys.home_work.json
 public-transport.0.Journeys.home_work.enabled
 public-transport.0.Journeys.home_work.countJourneys
-public-transport.0.Journeys.home_work.StationFrom.Name
-public-transport.0.Journeys.home_work.StationTo.Name
+public-transport.0.Journeys.home_work.StationFrom.json
+public-transport.0.Journeys.home_work.StationFrom.name
+public-transport.0.Journeys.home_work.StationFrom.id
+public-transport.0.Journeys.home_work.StationFrom.Location.latitude
+public-transport.0.Journeys.home_work.StationTo.name
 public-transport.0.Journeys.home_work.Journey_00.Arrival
 public-transport.0.Journeys.home_work.Journey_00.ArrivalPlanned
 public-transport.0.Journeys.home_work.Journey_00.ArrivalDelay

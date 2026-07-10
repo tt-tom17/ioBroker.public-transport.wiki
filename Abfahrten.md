@@ -97,7 +97,7 @@ Anzahl der Abfahrten, die vom Transportdienst abgerufen und als Datenpunkte gesp
 
 > Je mehr Abfahrten konfiguriert sind, desto mehr Datenpunkte werden angelegt und bei jedem Polling-Zyklus aktualisiert.
 
-#### Zeitversatz (Minuten)
+#### Zeitversatz
 
 | Eigenschaft | Wert |
 |-------------|------|

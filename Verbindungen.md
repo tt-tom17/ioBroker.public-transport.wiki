@@ -12,7 +12,7 @@ Die linke Seite zeigt alle konfigurierten Verbindungen in einer Liste. Jeder Ein
 
 ### Verbindung hinzufügen
 
-Über den Button **„Verbindung hinzufügen"** wird eine neue Verbindung mit leerem Namen und ohne Start-/Zielstation angelegt. Die Station muss im Konfigurationsbereich anschließend über die Suchbuttons ausgewählt werden.
+Über den Button **„Verbindung hinzufügen"** wird eine neue Verbindung mit einem automatisch vergebenen, fortlaufenden Namen (`Journey 1`, `Journey 2`, …) und ohne Start-/Zielstation angelegt. Der Name ist frei änderbar. Die Station muss im Konfigurationsbereich anschließend über die Suchbuttons ausgewählt werden.
 
 ### Verbindung löschen
 
@@ -31,7 +31,7 @@ Nach dem Klick auf eine Verbindung in der Übersicht wird der Konfigurationsbere
 | Eigenschaft | Wert |
 |-------------|------|
 | Typ | Textfeld |
-| Standard | leer |
+| Standard | `Journey N` (fortlaufende Nummer, z.B. `Journey 1`), frei änderbar |
 
 Frei wählbarer Name zur Identifikation dieser Verbindung (z.B. `Home_to_Work`). Wird im Datenpfad nicht direkt verwendet — der Pfad basiert auf der internen Verbindungs-ID.
 

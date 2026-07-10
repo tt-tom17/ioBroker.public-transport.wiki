@@ -12,7 +12,7 @@ The left side shows all configured journeys in a list. Each entry displays the j
 
 ### Adding a Journey
 
-Click **"Add journey"** to create a new journey with an empty name and no start/destination stop. The stops must then be selected in the configuration panel using the search buttons.
+Click **"Add journey"** to create a new journey with an automatically assigned sequential name (`Journey 1`, `Journey 2`, …) and no start/destination stop. The name can be changed freely. The stops must then be selected in the configuration panel using the search buttons.
 
 ### Deleting a Journey
 
@@ -31,7 +31,7 @@ Clicking a journey in the overview activates the configuration panel on the righ
 | Property | Value |
 |----------|-------|
 | Type | Text field |
-| Default | empty |
+| Default | `Journey N` (sequential number, e.g. `Journey 1`), can be changed freely |
 
 A freely chosen name to identify this journey (e.g. `Home_to_Work`). Not directly used in the datapoint path — the path uses the internal journey ID.
 

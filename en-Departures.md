@@ -97,7 +97,7 @@ Number of departures retrieved from the transport service and stored as datapoin
 
 > The more departures configured, the more datapoints are created and updated each polling cycle.
 
-#### Time Offset (minutes)
+#### Time Offset
 
 | Property | Value |
 |----------|-------|

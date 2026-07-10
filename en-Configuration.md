@@ -79,7 +79,7 @@ When enabled, detailed info log messages (e.g. per-cycle query notifications) ar
 
 Defines the tolerance for on-time status. A departure is considered **on time** (`DepartureOnTime = true`) when the delay is below this offset.
 
-**Example:** With `delayOffset = 2`, a departure that is 1 minute late is still considered on time. Only from 2 minutes onward is `DepartureDelayed = true` set.
+**Example:** With `delayOffset = 2`, a departure that is 1 minute late is still considered on time. At exactly 2:00 minutes it is still on time; only when the delay **exceeds** the offset (> 120 s), i.e. more than 2 minutes, is `DepartureDelayed = true` set.
 
 The datapoints `DepartureDelayed` and `DepartureOnTime` (for stops) and their equivalents in journeys are calculated based on this value.
 
