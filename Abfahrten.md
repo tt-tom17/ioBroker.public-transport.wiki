@@ -97,6 +97,8 @@ Anzahl der Abfahrten, die vom Transportdienst abgerufen und als Datenpunkte gesp
 
 > Je mehr Abfahrten konfiguriert sind, desto mehr Datenpunkte werden angelegt und bei jedem Polling-Zyklus aktualisiert.
 
+> **Objektanzahl:** Jede Abfahrt bekommt einen eigenen Channel mit mehreren States. Mehrere Stationen mit hoher Abfahrtenzahl treiben die Objektzahl der Instanz entsprechend nach oben — warnt der js-controller im Log über zu viele Objekte, lässt sich die Schwelle über die [Objektanzahl-Warnschwelle](Konfiguration#objektanzahl-warnschwelle) anheben.
+
 #### Zeitversatz
 
 | Eigenschaft | Wert |

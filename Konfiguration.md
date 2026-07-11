@@ -84,6 +84,21 @@ Definiert die Toleranz für die Anzeige von Pünktlichkeit. Eine Abfahrt gilt no
 
 Die Datenpunkte `DepartureDelayed` und `DepartureOnTime` (bei Stationen) sowie die entsprechenden Felder bei Verbindungen werden auf Basis dieses Wertes berechnet.
 
+### Objektanzahl-Warnschwelle
+
+| Eigenschaft | Wert |
+|-------------|------|
+| Typ | Zahleneingabe |
+| Standard | nicht gesetzt — das Feld zeigt dann die aktuell im js-controller hinterlegte Schwelle |
+| Minimum | `5000` |
+| Schrittweite | `100` |
+
+Ab dieser Objektanzahl warnt der js-controller im Log, dass diese Instanz ungewöhnlich viele Objekte angelegt hat. Der Adapter erzeugt pro Station und pro Verbindung eine größere Zahl an Datenpunkten (siehe [Abfahrten](Abfahrten) und [Verbindungen](Verbindungen)) — bei umfangreicheren Konfigurationen wird die Standardschwelle des js-controllers überschritten, obwohl der Adapter korrekt arbeitet. Über dieses Feld lässt sich die Schwelle für diese Instanz anheben, statt die Warnung dauerhaft im Log stehen zu haben.
+
+**Wirkungsweise:** Der Wert wird in `native.objectsWarnLimit` gespeichert und beim Adapterstart in den State `system.adapter.public-transport.<instanz>.objectsWarnLimit` übernommen — nur diesen State wertet der js-controller aus. Da das Speichern der Konfiguration die Instanz ohnehin neu startet, ist die neue Schwelle direkt danach wirksam.
+
+> **Hinweis:** Werte unter `5000` werden nicht übernommen — die Admin-UI markiert das Feld als Fehler, und der Adapter ignoriert einen zu kleinen Wert beim Start. Bleibt das Feld leer, ändert der Adapter die Schwelle des js-controllers nicht.
+
 ---
 
 ## Native-only Felder (nicht im Admin-UI konfigurierbar)

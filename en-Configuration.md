@@ -83,6 +83,21 @@ Defines the tolerance for on-time status. A departure is considered **on time** 
 
 The datapoints `DepartureDelayed` and `DepartureOnTime` (for stops) and their equivalents in journeys are calculated based on this value.
 
+### Object Count Warning Limit
+
+| Property | Value |
+|----------|-------|
+| Type | Number input |
+| Default | not set — the field then shows the limit currently stored in the js-controller |
+| Minimum | `5000` |
+| Step | `100` |
+
+Above this object count the js-controller writes a log warning that this instance has created an unusually high number of objects. The adapter creates a substantial number of datapoints per stop and per journey (see [Departures](en-Departures) and [Journeys](en-Journeys)) — with larger configurations the js-controller's default limit is exceeded even though the adapter works correctly. This field raises the limit for this instance instead of leaving the warning permanently in the log.
+
+**How it works:** The value is stored in `native.objectsWarnLimit` and applied on adapter start to the state `system.adapter.public-transport.<instance>.objectsWarnLimit` — only that state is evaluated by the js-controller. Since saving the configuration restarts the instance anyway, the new limit takes effect right afterwards.
+
+> **Note:** Values below `5000` are not applied — the Admin UI flags the field as an error, and the adapter ignores a value that is too small on start. If the field is left empty, the adapter does not change the js-controller's limit.
+
 ---
 
 ## Native-only Fields (not available in Admin UI)

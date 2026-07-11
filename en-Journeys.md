@@ -88,6 +88,8 @@ Creates an additional channel of type `timetable` with all datapoints required f
 
 Number of route options retrieved from the transport service and stored as datapoints. Determines the number of `Journey_00` through `Journey_NN` objects.
 
+> **Object count:** Journeys are particularly object-heavy — each route option contains several legs, and every leg brings its own channels for line, origin and destination station, and remarks. The object count therefore grows with *number of connections × legs per route*. If the js-controller logs a warning about too many objects, raise the limit via the [Object Count Warning Limit](en-Configuration#object-count-warning-limit).
+
 ---
 
 ## Transport Mode Filter (Product Selector)

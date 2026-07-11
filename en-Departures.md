@@ -97,6 +97,8 @@ Number of departures retrieved from the transport service and stored as datapoin
 
 > The more departures configured, the more datapoints are created and updated each polling cycle.
 
+> **Object count:** Every departure gets its own channel with several states. Multiple stops with a high departure count raise the instance's object count accordingly — if the js-controller logs a warning about too many objects, raise the limit via the [Object Count Warning Limit](en-Configuration#object-count-warning-limit).
+
 #### Time Offset
 
 | Property | Value |

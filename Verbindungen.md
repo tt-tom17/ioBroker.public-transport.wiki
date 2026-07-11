@@ -88,6 +88,8 @@ Legt zusätzlich einen Channel vom Typ `timetable` mit allen für das NSPanel be
 
 Anzahl der Verbindungsoptionen (Routen), die vom Transportdienst abgerufen und als Datenpunkte gespeichert werden. Bestimmt die Anzahl der `Journey_00` bis `Journey_NN`-Objekte.
 
+> **Objektanzahl:** Verbindungen sind besonders objektintensiv — jede Verbindungsoption enthält mehrere Teilstrecken (Legs), und jede Teilstrecke bringt eigene Channels für Linie, Start- und Zielstation sowie Hinweise mit. Die Objektzahl wächst also mit *Anzahl Verbindungen × Teilstrecken je Route*. Warnt der js-controller im Log über zu viele Objekte, lässt sich die Schwelle über die [Objektanzahl-Warnschwelle](Konfiguration#objektanzahl-warnschwelle) anheben.
+
 ---
 
 ## Verkehrsmittelfilter (Produktselektor)
