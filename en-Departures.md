@@ -162,8 +162,17 @@ Disabled products are filtered out during queries and not stored as datapoints.
 | `interregional` | IR | Light orange (#FF8F00) |
 | `onCall` | On-call service | Brown (#6D4C41) |
 | `taxi` | Taxi | Yellow (#F9A825) |
+| `sBahn` | S-Bahn | Green (#008D4F) |
+| `uBahn` | U-Bahn (Subway) | Dark blue (#0065AE) |
+| `longDistanceTrain` | IC/EC/CNL/IR | Orange (#FF6F00) |
+| `regionaTrain` | RE/RB | Blue (#1455C0) |
+| `regionalTrain` | RE/RB | Blue (#1455C0) |
+| `ast` | Shared taxi (AST) | Purple (#A5027D) |
+| `cableCar` | Cable car | Brown (#795548) |
 
-> Not all 18 transport modes are visible for every profile. The selector hides modes not supported by the chosen profile.
+> The last seven keys belong to the **RMV** and **VMT** profiles, which use their own HAFAS product IDs (`s-bahn`, `u-bahn`, `long-distance-train`, `regiona-train`, `regional-train`, `cable-car`). `regionaTrain` is not a typo but the actual product ID of the RMV profile.
+
+> Not all 25 transport modes are visible for every profile. The selector hides modes not supported by the chosen profile.
 
 ### Available Products per Profile
 
@@ -172,6 +181,8 @@ Disabled products are filtered out during queries and not stored as datapoints.
 | VBB (hafas:vbb) | suburban, subway, tram, bus, ferry, express, regional |
 | VBN (hafas:vbn) | expressTrain, nationalTrain, localTrain, suburban, bus, watercraft, subway, tram, dialARide |
 | ÖBB (hafas:oebb) | nationalExpress, national, interregional, regional, suburban, bus, ferry, subway, tram, onCall |
+| RMV (hafas:rmv) | expressTrain, longDistanceTrain, regionaTrain, sBahn, uBahn, tram, bus, watercraft, ast, cableCar |
+| VMT (hafas:vmt) | longDistanceTrain, regionalTrain, tram, bus |
 | Deutsche Bahn (vendo:db) — *currently disabled* | nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram, taxi |
 | MOTIS/Transitous (motis:compat) | nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram |
 

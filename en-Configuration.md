@@ -22,6 +22,8 @@ The **"Configuration"** tab is divided into two sections: **Client Configuration
 | HAFAS - VBB (Berlin/Brandenburg) | `hafas:vbb` | HAFAS | vbb |
 | HAFAS - ÖBB (Austria) | `hafas:oebb` | HAFAS | oebb |
 | HAFAS - VBN (Bremen/Lower Saxony) | `hafas:vbn` | HAFAS | vbn |
+| HAFAS - RMV (Rhine-Main/Mainz) | `hafas:rmv` | HAFAS | rmv |
+| HAFAS - VMT (Thuringia) | `hafas:vmt` | HAFAS | vmt |
 | Vendo - Deutsche Bahn *(disabled, not selectable)* | `vendo:db` | Vendo | db |
 | MOTIS - Transitous (DE & Europe) | `motis:compat` | MOTIS | compat |
 

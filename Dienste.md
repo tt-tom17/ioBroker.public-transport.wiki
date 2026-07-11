@@ -11,16 +11,18 @@ Der Adapter unterstützt drei verschiedene Transportdienste (Backends), die übe
 | HAFAS – VBB | `hafas:vbb` | `hafas-client` | Berlin/Brandenburg |
 | HAFAS – ÖBB | `hafas:oebb` | `hafas-client` | Österreich |
 | HAFAS – VBN | `hafas:vbn` | `hafas-client` | Bremen/Niedersachsen |
+| HAFAS – RMV | `hafas:rmv` | `hafas-client` | Rhein-Main/Mainz |
+| HAFAS – VMT | `hafas:vmt` | `hafas-client` | Thüringen |
 | Deutsche Bahn (Vendo) — **derzeit deaktiviert** | `vendo:db` | `db-vendo-client` | Deutschland |
 | MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | DE & Europa |
 
 ---
 
-## HAFAS (`hafas:vbb`, `hafas:oebb`, `hafas:vbn`)
+## HAFAS (`hafas:vbb`, `hafas:oebb`, `hafas:vbn`, `hafas:rmv`, `hafas:vmt`)
 
 [HAFAS](https://www.hacon.de/en/portfolio/hafas/) ist das weit verbreitete Fahrplanauskunftssystem vieler europäischer Verkehrsverbünde. Der Adapter nutzt das Open-Source-Paket [`hafas-client`](https://github.com/public-transport/hafas-client), das HAFAS-Profile für zahlreiche Betreiber bereitstellt.
 
-Der Adapter enthält drei vorkonfigurierte Profile:
+Der Adapter enthält fünf vorkonfigurierte Profile:
 
 ### VBB – Verkehrsverbund Berlin-Brandenburg (`hafas:vbb`)
 
@@ -39,6 +41,20 @@ Deckt den öffentlichen Verkehr in Österreich ab (ICE/Railjet, IC/EC, Interregi
 Deckt den öffentlichen Nahverkehr in Bremen und Niedersachsen ab.
 
 **Verfügbare Verkehrsmittel:** expressTrain, nationalTrain, localTrain, suburban, bus, watercraft, subway, tram, dialARide
+
+### RMV – Rhein-Main-Verkehrsverbund (`hafas:rmv`)
+
+Deckt den öffentlichen Verkehr im Rhein-Main-Gebiet (Frankfurt, Wiesbaden, Mainz, Hessen) ab.
+
+**Verfügbare Verkehrsmittel:** expressTrain, longDistanceTrain, regionaTrain, sBahn, uBahn, tram, bus, watercraft, ast, cableCar
+
+> **Hinweis:** RMV verwendet eigene Produkt-IDs (`s-bahn`, `u-bahn`, `long-distance-train`, `regiona-train`, `cable-car`) statt der von VBB/ÖBB bekannten. Der Adapter bildet sie auf die camelCase-Schlüssel oben ab — `regionaTrain` ist dabei kein Tippfehler, sondern entspricht der HAFAS-Produkt-ID `regiona-train`.
+
+### VMT – Verkehrsverbund Mittelthüringen (`hafas:vmt`)
+
+Deckt den öffentlichen Verkehr in Thüringen ab.
+
+**Verfügbare Verkehrsmittel:** longDistanceTrain, regionalTrain, tram, bus
 
 ### Throttling
 
@@ -93,6 +109,8 @@ Auch dieser Client wird mit aktiviertem Throttling (`withThrottling`) initialisi
 | Berlin/Brandenburg (inkl. S-Bahn/U-Bahn/Tram) | `hafas:vbb` |
 | Österreich (ÖBB, Wiener Linien, etc.) | `hafas:oebb` |
 | Bremen und Niedersachsen | `hafas:vbn` |
+| Rhein-Main-Gebiet (Frankfurt, Wiesbaden, Mainz) | `hafas:rmv` |
+| Thüringen | `hafas:vmt` |
 | Deutschlandweiter Fernverkehr (ICE/IC/RE/RB) | `motis:compat` — `vendo:db` ist derzeit deaktiviert |
 | DE & Europa / andere Länder | `motis:compat` |
 

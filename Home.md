@@ -8,12 +8,12 @@ Der **public-transport** Adapter ermöglicht die Integration von Echtzeit-Fahrpl
 
 ## Funktionen
 
-- **Mehrere Transportdienste** — Unterstützung für HAFAS (VBB, ÖBB, VBN) und MOTIS (Transitous); DB Vendo ist derzeit deaktiviert (siehe [Transportdienste](Dienste))
+- **Mehrere Transportdienste** — Unterstützung für HAFAS (VBB, ÖBB, VBN, RMV, VMT) und MOTIS (Transitous); DB Vendo ist derzeit deaktiviert (siehe [Transportdienste](Dienste))
 - **Beliebig viele Haltestellen** — Jede konfigurierbare Haltestelle wird unabhängig abgefragt
 - **Echtzeit-Abfahrten** — Live-Abfahrtszeiten inkl. Verspätungsinformation
 - **Verbindungsabfragen** — Mehrteilige Verbindungen zwischen Start- und Zielstation
 - **Automatische Aktualisierung** — Frei konfigurierbares Abfrageintervall
-- **Verkehrsmittelfilter** — Auswahl aus 18 Verkehrsmitteltypen (Bus, Bahn, Tram, U-Bahn, Fähre u.a.)
+- **Verkehrsmittelfilter** — Auswahl aus 25 Verkehrsmitteltypen (Bus, Bahn, Tram, U-Bahn, Fähre u.a.), je Profil gefiltert
 - **Zeitversatz** — Abfahrten erst ab einem zukünftigen Zeitpunkt anzeigen
 - **Eigene Namen** — Individuelle Bezeichnung für Haltestellen und Verbindungen
 - **NSPanel-Integration** — Optionaler Fahrplan-Kanal für NSPanel Lovelace UI Adapter

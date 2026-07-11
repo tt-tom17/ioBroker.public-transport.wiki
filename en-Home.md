@@ -8,12 +8,12 @@ The **public-transport** adapter enables seamless integration of real-time publi
 
 ## Features
 
-- **Multiple transport services** — Support for HAFAS (VBB, ÖBB, VBN) and MOTIS (Transitous); DB Vendo is currently disabled (see [Transport Services](en-Services))
+- **Multiple transport services** — Support for HAFAS (VBB, ÖBB, VBN, RMV, VMT) and MOTIS (Transitous); DB Vendo is currently disabled (see [Transport Services](en-Services))
 - **Unlimited stops** — Each configured stop is queried independently
 - **Real-time departures** — Live departure times including delay information
 - **Journey queries** — Multi-leg connections between origin and destination
 - **Automatic updates** — Freely configurable polling interval
-- **Transport mode filter** — Choose from 18 transport types (bus, train, tram, subway, ferry, etc.)
+- **Transport mode filter** — Choose from 25 transport types (bus, train, tram, subway, ferry, etc.), filtered per profile
 - **Time offset** — Show only departures from a future point in time
 - **Custom names** — Individual labels for stops and journeys
 - **NSPanel integration** — Optional timetable channel for NSPanel Lovelace UI

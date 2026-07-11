@@ -162,8 +162,17 @@ Alle Produkte die deaktiviert sind, werden bei der Abfrage herausgefiltert und n
 | `interregional` | IR | Bahn | Hellorange (#FF8F00) |
 | `onCall` | Anruf-/Bedarfsverkehr | Auto-Icon | Braun (#6D4C41) |
 | `taxi` | Taxi | Taxi-Icon | Gelb (#F9A825) |
+| `sBahn` | S-Bahn | Bahn | Grün (#008D4F) |
+| `uBahn` | U-Bahn | U-Bahn-Icon | Dunkelblau (#0065AE) |
+| `longDistanceTrain` | IC/EC/CNL/IR | Bahn | Orange (#FF6F00) |
+| `regionaTrain` | RE/RB | Bahn | Blau (#1455C0) |
+| `regionalTrain` | RE/RB | Bahn | Blau (#1455C0) |
+| `ast` | Anruf-Sammel-Taxi | Auto-Icon | Lila (#A5027D) |
+| `cableCar` | Seilbahn | Bahn | Braun (#795548) |
 
-> Nicht alle 18 Verkehrsmittel sind bei jedem Profil sichtbar. Der Selektor blendet Verkehrsmittel aus, die vom gewählten Profil nicht unterstützt werden.
+> Die letzten sieben Schlüssel gehören zu den Profilen **RMV** und **VMT**, die eigene HAFAS-Produkt-IDs verwenden (`s-bahn`, `u-bahn`, `long-distance-train`, `regiona-train`, `regional-train`, `cable-car`). `regionaTrain` ist kein Tippfehler, sondern die tatsächliche Produkt-ID des RMV-Profils.
+
+> Nicht alle 25 Verkehrsmittel sind bei jedem Profil sichtbar. Der Selektor blendet Verkehrsmittel aus, die vom gewählten Profil nicht unterstützt werden.
 
 ### Verfügbare Produkte je Profil
 
@@ -172,6 +181,8 @@ Alle Produkte die deaktiviert sind, werden bei der Abfrage herausgefiltert und n
 | VBB (hafas:vbb) | suburban, subway, tram, bus, ferry, express, regional |
 | VBN (hafas:vbn) | expressTrain, nationalTrain, localTrain, suburban, bus, watercraft, subway, tram, dialARide |
 | ÖBB (hafas:oebb) | nationalExpress, national, interregional, regional, suburban, bus, ferry, subway, tram, onCall |
+| RMV (hafas:rmv) | expressTrain, longDistanceTrain, regionaTrain, sBahn, uBahn, tram, bus, watercraft, ast, cableCar |
+| VMT (hafas:vmt) | longDistanceTrain, regionalTrain, tram, bus |
 | Deutsche Bahn (vendo:db) — *derzeit deaktiviert* | nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram, taxi |
 | MOTIS/Transitous (motis:compat) | nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram |
 

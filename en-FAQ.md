@@ -12,6 +12,8 @@
 | Berlin & Brandenburg (BVG, S-Bahn) | `HAFAS – VBB` |
 | Austria (ÖBB) | `HAFAS – ÖBB` |
 | Northern Germany (VBN, Bremen/Lower Saxony) | `HAFAS – VBN` |
+| Rhine-Main (Frankfurt, Wiesbaden, Mainz) | `HAFAS – RMV` |
+| Thuringia | `HAFAS – VMT` |
 | Other regions (experimental) | `MOTIS Transitous (compat)` |
 
 For more details: [Transport Services](en-Services)

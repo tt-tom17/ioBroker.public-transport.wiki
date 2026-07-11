@@ -23,6 +23,8 @@ Der Tab **„Konfiguration"** ist in zwei Abschnitte unterteilt: **Client Konfig
 | HAFAS - VBB (Berlin/Brandenburg) | `hafas:vbb` | HAFAS | vbb |
 | HAFAS - ÖBB (Österreich) | `hafas:oebb` | HAFAS | oebb |
 | HAFAS - VBN (Bremen/Niedersachsen) | `hafas:vbn` | HAFAS | vbn |
+| HAFAS - RMV (Rhein-Main/Mainz) | `hafas:rmv` | HAFAS | rmv |
+| HAFAS - VMT (Thüringen) | `hafas:vmt` | HAFAS | vmt |
 | Vendo - Deutsche Bahn *(deaktiviert, nicht auswählbar)* | `vendo:db` | Vendo | db |
 | MOTIS - Transitous (DE & Europa) | `motis:compat` | MOTIS | compat |
 

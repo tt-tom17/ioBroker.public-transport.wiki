@@ -11,16 +11,18 @@ The adapter supports three different transport service backends, selected via th
 | HAFAS – VBB | `hafas:vbb` | `hafas-client` | Berlin/Brandenburg |
 | HAFAS – ÖBB | `hafas:oebb` | `hafas-client` | Austria |
 | HAFAS – VBN | `hafas:vbn` | `hafas-client` | Bremen/Lower Saxony |
+| HAFAS – RMV | `hafas:rmv` | `hafas-client` | Rhine-Main/Mainz |
+| HAFAS – VMT | `hafas:vmt` | `hafas-client` | Thuringia |
 | Deutsche Bahn (Vendo) — **currently disabled** | `vendo:db` | `db-vendo-client` | Germany |
 | MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | Germany & Europe |
 
 ---
 
-## HAFAS (`hafas:vbb`, `hafas:oebb`, `hafas:vbn`)
+## HAFAS (`hafas:vbb`, `hafas:oebb`, `hafas:vbn`, `hafas:rmv`, `hafas:vmt`)
 
 [HAFAS](https://www.hacon.de/en/portfolio/hafas/) is the widely-used timetable information system of many European transport associations. The adapter uses the open-source [`hafas-client`](https://github.com/public-transport/hafas-client) package, which provides HAFAS profiles for numerous operators.
 
-The adapter includes three pre-configured profiles:
+The adapter includes five pre-configured profiles:
 
 ### VBB – Verkehrsverbund Berlin-Brandenburg (`hafas:vbb`)
 
@@ -39,6 +41,20 @@ Covers public transport in Austria (ICE/Railjet, IC/EC, Interregio, regional tra
 Covers public transport in Bremen and Lower Saxony.
 
 **Available products:** expressTrain, nationalTrain, localTrain, suburban, bus, watercraft, subway, tram, dialARide
+
+### RMV – Rhein-Main-Verkehrsverbund (`hafas:rmv`)
+
+Covers public transport in the Rhine-Main region (Frankfurt, Wiesbaden, Mainz, Hesse).
+
+**Available products:** expressTrain, longDistanceTrain, regionaTrain, sBahn, uBahn, tram, bus, watercraft, ast, cableCar
+
+> **Note:** RMV uses its own product IDs (`s-bahn`, `u-bahn`, `long-distance-train`, `regiona-train`, `cable-car`) instead of the ones known from VBB/ÖBB. The adapter maps them to the camelCase keys above — `regionaTrain` is not a typo but matches the HAFAS product ID `regiona-train`.
+
+### VMT – Verkehrsverbund Mittelthüringen (`hafas:vmt`)
+
+Covers public transport in Thuringia.
+
+**Available products:** longDistanceTrain, regionalTrain, tram, bus
 
 ### Throttling
 
@@ -93,6 +109,8 @@ This client is also initialised with throttling enabled (`withThrottling`) to li
 | Berlin/Brandenburg (incl. S-Bahn/U-Bahn/Tram) | `hafas:vbb` |
 | Austria (ÖBB, Wiener Linien, etc.) | `hafas:oebb` |
 | Bremen and Lower Saxony | `hafas:vbn` |
+| Rhine-Main region (Frankfurt, Wiesbaden, Mainz) | `hafas:rmv` |
+| Thuringia | `hafas:vmt` |
 | Germany-wide long-distance (ICE/IC/RE/RB) | `motis:compat` — `vendo:db` is currently disabled |
 | Germany & Europe / other countries | `motis:compat` |
 

@@ -109,6 +109,8 @@ The available transport modes and their display are identical to those on the [D
 | VBB (hafas:vbb) | suburban, subway, tram, bus, ferry, express, regional |
 | VBN (hafas:vbn) | expressTrain, nationalTrain, localTrain, suburban, bus, watercraft, subway, tram, dialARide |
 | ÖBB (hafas:oebb) | nationalExpress, national, interregional, regional, suburban, bus, ferry, subway, tram, onCall |
+| RMV (hafas:rmv) | expressTrain, longDistanceTrain, regionaTrain, sBahn, uBahn, tram, bus, watercraft, ast, cableCar |
+| VMT (hafas:vmt) | longDistanceTrain, regionalTrain, tram, bus |
 | Deutsche Bahn (vendo:db) — *currently disabled* | nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram, taxi |
 | MOTIS/Transitous (motis:compat) | nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram |
 
