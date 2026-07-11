@@ -8,13 +8,21 @@
 
 | Region | Recommended service/profile |
 |--------|----------------------------|
-| Germany (DB, IC, ICE, regional trains) | `Vendo (DB)` |
+| Germany (DB, IC, ICE, regional trains) | `MOTIS Transitous (compat)` — `Vendo (DB)` is currently disabled |
 | Berlin & Brandenburg (BVG, S-Bahn) | `HAFAS – VBB` |
 | Austria (ÖBB) | `HAFAS – ÖBB` |
 | Northern Germany (VBN, Bremen/Lower Saxony) | `HAFAS – VBN` |
 | Other regions (experimental) | `MOTIS Transitous (compat)` |
 
 For more details: [Transport Services](en-Services)
+
+---
+
+### Why can't I select "Vendo - Deutsche Bahn"?
+
+The option has been deliberately disabled since adapter version 0.10.0: Deutsche Bahn's db-vendo endpoint answers the adapter's requests with `OPS_BLOCKED` — a server-side block the adapter cannot work around. Rather than letting queries run into nothing, the profile is greyed out in the dropdown.
+
+If you previously used `vendo:db`, switch the instance to another profile — `motis:compat` (Transitous) for Germany-wide coverage, or the matching HAFAS profile for regional coverage. The option will be re-enabled once the block is lifted; the code for it stays in the adapter.
 
 ---
 
@@ -26,7 +34,7 @@ There is no hard-coded upper limit. The number is practically limited by system 
 
 ### Can I run multiple instances of the adapter?
 
-Yes. Multiple instances are possible and useful when different services need to be used simultaneously (e.g. HAFAS and Vendo at the same time), since only one service is configured per instance.
+Yes. Multiple instances are possible and useful when different services need to be used simultaneously (e.g. HAFAS and MOTIS at the same time), since only one service is configured per instance.
 
 ---
 

@@ -8,7 +8,7 @@ Der **public-transport** Adapter ermöglicht die Integration von Echtzeit-Fahrpl
 
 ## Funktionen
 
-- **Mehrere Transportdienste** — Unterstützung für HAFAS (VBB, ÖBB, VBN), DB Vendo und MOTIS (Transitous)
+- **Mehrere Transportdienste** — Unterstützung für HAFAS (VBB, ÖBB, VBN) und MOTIS (Transitous); DB Vendo ist derzeit deaktiviert (siehe [Transportdienste](Dienste))
 - **Beliebig viele Haltestellen** — Jede konfigurierbare Haltestelle wird unabhängig abgefragt
 - **Echtzeit-Abfahrten** — Live-Abfahrtszeiten inkl. Verspätungsinformation
 - **Verbindungsabfragen** — Mehrteilige Verbindungen zwischen Start- und Zielstation

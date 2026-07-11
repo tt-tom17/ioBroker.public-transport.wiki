@@ -39,7 +39,7 @@ Nach der Installation startet der Adapter automatisch und zeigt den Status **„
 
 **Was beim ersten Start passiert:**
 1. Adapter prüft die Konfiguration
-2. Verbindung zum gewählten Transportdienst (HAFAS / Vendo / MOTIS) wird hergestellt
+2. Verbindung zum gewählten Transportdienst (HAFAS / MOTIS) wird hergestellt
 3. Erste Abfrage der konfigurierten Haltestellen und Verbindungen
 4. Datenpunkte werden in `public-transport.0` angelegt
 

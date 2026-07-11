@@ -8,7 +8,7 @@ The **public-transport** adapter enables seamless integration of real-time publi
 
 ## Features
 
-- **Multiple transport services** — Support for HAFAS (VBB, ÖBB, VBN), DB Vendo and MOTIS (Transitous)
+- **Multiple transport services** — Support for HAFAS (VBB, ÖBB, VBN) and MOTIS (Transitous); DB Vendo is currently disabled (see [Transport Services](en-Services))
 - **Unlimited stops** — Each configured stop is queried independently
 - **Real-time departures** — Live departure times including delay information
 - **Journey queries** — Multi-leg connections between origin and destination

@@ -11,7 +11,7 @@ The adapter supports three different transport service backends, selected via th
 | HAFAS – VBB | `hafas:vbb` | `hafas-client` | Berlin/Brandenburg |
 | HAFAS – ÖBB | `hafas:oebb` | `hafas-client` | Austria |
 | HAFAS – VBN | `hafas:vbn` | `hafas-client` | Bremen/Lower Saxony |
-| Deutsche Bahn (Vendo) | `vendo:db` | `db-vendo-client` | Germany |
+| Deutsche Bahn (Vendo) — **currently disabled** | `vendo:db` | `db-vendo-client` | Germany |
 | MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | Germany & Europe |
 
 ---
@@ -54,7 +54,9 @@ The `clientName` can optionally be configured in [Settings](en-Configuration#set
 
 ---
 
-## Deutsche Bahn – Vendo (`vendo:db`)
+## Deutsche Bahn – Vendo (`vendo:db`) — currently disabled
+
+> **This profile has been disabled since adapter version 0.10.0 and cannot be selected in the profile dropdown.** Deutsche Bahn's db-vendo endpoint answers the adapter's requests with `OPS_BLOCKED` (server-side block), so no data arrives any more. The implementation stays in the adapter; the profile will be re-enabled once the API is usable again. Until then, `motis:compat` (Transitous) is the alternative for Germany-wide queries.
 
 For Deutsche Bahn long-distance services, the adapter uses the [`db-vendo-client`](https://github.com/public-transport/db-vendo-client) package. This communicates with the DB Vendo system (official DB API) and covers the entire Deutsche Bahn network.
 
@@ -62,7 +64,7 @@ For Deutsche Bahn long-distance services, the adapter uses the [`db-vendo-client
 
 **Available products:** nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram, taxi
 
-> **Note:** The `vendo:db` profile is specifically optimised for the DB network and often provides more detailed platform information than HAFAS.
+> **Note:** The `vendo:db` profile is specifically optimised for the DB network and used to provide more detailed platform information than HAFAS — but it cannot be used while the block is in place.
 
 ### Throttling
 
@@ -80,7 +82,7 @@ This client is also initialised with throttling enabled (`withThrottling`) to li
 
 **Available products:** nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram
 
-> **Note:** Transitous is a community service. Availability and data quality may vary by region. For Germany and Austria, the dedicated HAFAS or Vendo profiles generally provide more reliable results.
+> **Note:** Transitous is a community service. Availability and data quality may vary by region. Within the covered transport associations and in Austria, the dedicated HAFAS profiles generally provide more reliable results. Since `vendo:db` is currently disabled, `motis:compat` is the only Germany-wide option.
 
 ---
 
@@ -91,7 +93,7 @@ This client is also initialised with throttling enabled (`withThrottling`) to li
 | Berlin/Brandenburg (incl. S-Bahn/U-Bahn/Tram) | `hafas:vbb` |
 | Austria (ÖBB, Wiener Linien, etc.) | `hafas:oebb` |
 | Bremen and Lower Saxony | `hafas:vbn` |
-| Germany-wide long-distance (ICE/IC/RE/RB) | `vendo:db` |
+| Germany-wide long-distance (ICE/IC/RE/RB) | `motis:compat` — `vendo:db` is currently disabled |
 | Germany & Europe / other countries | `motis:compat` |
 
 ---

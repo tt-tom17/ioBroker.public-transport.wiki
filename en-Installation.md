@@ -39,7 +39,7 @@ After installation the adapter starts automatically and shows status **"yellow"*
 
 **What happens on first start:**
 1. Adapter checks the configuration
-2. Connection to the selected transport service (HAFAS / Vendo / MOTIS) is established
+2. Connection to the selected transport service (HAFAS / MOTIS) is established
 3. First query of configured stops and journeys
 4. Datapoints are created under `public-transport.0`
 

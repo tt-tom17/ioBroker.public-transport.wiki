@@ -172,7 +172,7 @@ Alle Produkte die deaktiviert sind, werden bei der Abfrage herausgefiltert und n
 | VBB (hafas:vbb) | suburban, subway, tram, bus, ferry, express, regional |
 | VBN (hafas:vbn) | expressTrain, nationalTrain, localTrain, suburban, bus, watercraft, subway, tram, dialARide |
 | ÖBB (hafas:oebb) | nationalExpress, national, interregional, regional, suburban, bus, ferry, subway, tram, onCall |
-| Deutsche Bahn (vendo:db) | nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram, taxi |
+| Deutsche Bahn (vendo:db) — *derzeit deaktiviert* | nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram, taxi |
 | MOTIS/Transitous (motis:compat) | nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram |
 
 ---

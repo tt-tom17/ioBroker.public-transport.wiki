@@ -8,13 +8,21 @@
 
 | Region | Empfohlener Dienst/Profil |
 |--------|--------------------------|
-| Deutschland (DB, IC, ICE, Regionalzüge) | `Vendo (DB)` |
+| Deutschland (DB, IC, ICE, Regionalzüge) | `MOTIS Transitous (compat)` — `Vendo (DB)` ist derzeit deaktiviert |
 | Berlin & Brandenburg (BVG, S-Bahn) | `HAFAS – VBB` |
 | Österreich (ÖBB) | `HAFAS – ÖBB` |
 | Norddeutschland (VBN, Bremen/Niedersachsen) | `HAFAS – VBN` |
 | Andere Regionen (experimentell) | `MOTIS Transitous (compat)` |
 
 Weitere Details: [Transportdienste](Dienste)
+
+---
+
+### Warum kann ich „Vendo - Deutsche Bahn" nicht auswählen?
+
+Die Option ist seit Adapter-Version 0.10.0 bewusst deaktiviert: Der db-vendo-Endpoint der Deutschen Bahn antwortet auf die Anfragen des Adapters mit `OPS_BLOCKED` — eine serverseitige Sperre, gegen die der Adapter nichts ausrichten kann. Statt Abfragen ins Leere laufen zu lassen, ist das Profil im Dropdown ausgegraut.
+
+Wer bisher `vendo:db` genutzt hat, stellt die Instanz auf ein anderes Profil um — deutschlandweit auf `motis:compat` (Transitous), regional auf das passende HAFAS-Profil. Sobald die Sperre aufgehoben ist, wird die Option wieder freigeschaltet; der Code dafür bleibt im Adapter erhalten.
 
 ---
 
@@ -26,7 +34,7 @@ Es gibt keine fest codierte Obergrenze. Die Anzahl ist praktisch durch die Syste
 
 ### Kann ich mehrere Instanzen des Adapters betreiben?
 
-Ja. Mehrere Instanzen sind möglich und sinnvoll, wenn verschiedene Dienste (z.B. HAFAS und Vendo gleichzeitig) genutzt werden sollen, da pro Instanz nur ein Dienst konfiguriert wird.
+Ja. Mehrere Instanzen sind möglich und sinnvoll, wenn verschiedene Dienste (z.B. HAFAS und MOTIS gleichzeitig) genutzt werden sollen, da pro Instanz nur ein Dienst konfiguriert wird.
 
 ---
 

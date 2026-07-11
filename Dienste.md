@@ -11,7 +11,7 @@ Der Adapter unterstützt drei verschiedene Transportdienste (Backends), die übe
 | HAFAS – VBB | `hafas:vbb` | `hafas-client` | Berlin/Brandenburg |
 | HAFAS – ÖBB | `hafas:oebb` | `hafas-client` | Österreich |
 | HAFAS – VBN | `hafas:vbn` | `hafas-client` | Bremen/Niedersachsen |
-| Deutsche Bahn (Vendo) | `vendo:db` | `db-vendo-client` | Deutschland |
+| Deutsche Bahn (Vendo) — **derzeit deaktiviert** | `vendo:db` | `db-vendo-client` | Deutschland |
 | MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | DE & Europa |
 
 ---
@@ -54,7 +54,9 @@ Der `clientName` kann optional in den [Einstellungen](Konfiguration#einstellunge
 
 ---
 
-## Deutsche Bahn – Vendo (`vendo:db`)
+## Deutsche Bahn – Vendo (`vendo:db`) — derzeit deaktiviert
+
+> **Dieses Profil ist seit Adapter-Version 0.10.0 deaktiviert und im Profil-Dropdown nicht auswählbar.** Der db-vendo-Endpoint der Deutschen Bahn beantwortet die Anfragen des Adapters mit `OPS_BLOCKED` (serverseitige Sperre), es kommen also keine Daten mehr an. Die Implementierung bleibt im Adapter erhalten; sobald die API wieder nutzbar ist, wird das Profil erneut freigeschaltet. Für deutschlandweite Abfragen ist bis dahin `motis:compat` (Transitous) die Alternative.
 
 Für den Fernverkehr der Deutschen Bahn nutzt der Adapter das Paket [`db-vendo-client`](https://github.com/public-transport/db-vendo-client). Dieses kommuniziert mit dem DB Vendo-System (offizielle DB-API) und deckt das gesamte Streckennetz der Deutschen Bahn ab.
 
@@ -62,7 +64,7 @@ Für den Fernverkehr der Deutschen Bahn nutzt der Adapter das Paket [`db-vendo-c
 
 **Verfügbare Verkehrsmittel:** nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram, taxi
 
-> **Hinweis:** Das `vendo:db`-Profil ist speziell für das DB-Netz optimiert und liefert häufig detailliertere Gleisangaben als HAFAS.
+> **Hinweis:** Das `vendo:db`-Profil ist speziell für das DB-Netz optimiert und lieferte häufig detailliertere Gleisangaben als HAFAS — solange die Sperre besteht, lässt es sich jedoch nicht nutzen.
 
 ### Throttling
 
@@ -80,7 +82,7 @@ Auch dieser Client wird mit aktiviertem Throttling (`withThrottling`) initialisi
 
 **Verfügbare Verkehrsmittel:** nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram
 
-> **Hinweis:** Transitous ist ein community-Dienst. Verfügbarkeit und Datenqualität können je nach Region variieren. Für Deutschland und Österreich liefern die dedizierten HAFAS- oder Vendo-Profile in der Regel zuverlässigere Ergebnisse.
+> **Hinweis:** Transitous ist ein community-Dienst. Verfügbarkeit und Datenqualität können je nach Region variieren. In den abgedeckten Verbundgebieten und in Österreich liefern die dedizierten HAFAS-Profile in der Regel zuverlässigere Ergebnisse. Da `vendo:db` derzeit deaktiviert ist, ist `motis:compat` die einzige deutschlandweite Option.
 
 ---
 
@@ -91,7 +93,7 @@ Auch dieser Client wird mit aktiviertem Throttling (`withThrottling`) initialisi
 | Berlin/Brandenburg (inkl. S-Bahn/U-Bahn/Tram) | `hafas:vbb` |
 | Österreich (ÖBB, Wiener Linien, etc.) | `hafas:oebb` |
 | Bremen und Niedersachsen | `hafas:vbn` |
-| Deutschlandweiter Fernverkehr (ICE/IC/RE/RB) | `vendo:db` |
+| Deutschlandweiter Fernverkehr (ICE/IC/RE/RB) | `motis:compat` — `vendo:db` ist derzeit deaktiviert |
 | DE & Europa / andere Länder | `motis:compat` |
 
 ---
