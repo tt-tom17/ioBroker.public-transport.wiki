@@ -112,6 +112,22 @@ Defines from which future point in time departures are retrieved. At `0`, depart
 
 **Use case:** If a stop is 4 minutes away on foot, an offset of 4 hides departures that can no longer be caught.
 
+#### Time Window (minutes)
+
+| Property | Value |
+|----------|-------|
+| Type | Number input |
+| Default | `60` |
+| Minimum | `1` |
+| Maximum | `720` |
+| Unit | minutes |
+
+Time span over which departures are retrieved — counted from the start time determined by the time offset. With `60`, the transport service returns the departures of the next hour.
+
+**Interaction with "Number of Departures":** Both fields limit the result independently — whichever applies first wins. At busy stops the count limit is often reached after just a few minutes, so the time window is never fully used.
+
+> **Note:** At such stops a larger time window alone achieves nothing — the **number of departures** has to be raised as well, otherwise the count limit is reached before the end of the time window.
+
 ---
 
 ## Transport Mode Filter (Product Selector)

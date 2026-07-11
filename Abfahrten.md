@@ -112,6 +112,22 @@ Gibt an, ab welchem zukünftigen Zeitpunkt Abfahrten abgerufen werden sollen. Be
 
 **Anwendungsfall:** Wenn die Haltestelle 4 Minuten Fußweg entfernt ist, verhindert ein Offset von 4, dass Abfahrten angezeigt werden, die nicht mehr erreichbar sind.
 
+#### Zeitfenster (Minuten)
+
+| Eigenschaft | Wert |
+|-------------|------|
+| Typ | Zahleneingabe |
+| Standard | `60` |
+| Minimum | `1` |
+| Maximum | `720` |
+| Einheit | Minuten |
+
+Zeitspanne, über die Abfahrten abgerufen werden — gerechnet ab dem durch den Zeitversatz bestimmten Startzeitpunkt. Bei `60` liefert der Transportdienst also die Abfahrten der nächsten Stunde.
+
+**Zusammenspiel mit „Anzahl Abfahrten":** Beide Felder begrenzen das Ergebnis unabhängig voneinander — es gilt, was zuerst greift. An stark frequentierten Stationen ist die Anzahl-Grenze oft schon nach wenigen Minuten erreicht, das Zeitfenster wird dann gar nicht ausgeschöpft.
+
+> **Hinweis:** Ein größeres Zeitfenster allein bringt an solchen Stationen nichts — die **Anzahl Abfahrten** muss dann mit erhöht werden, sonst wird die Anzahl-Grenze vor dem Ende des Zeitfensters erreicht.
+
 ---
 
 ## Verkehrsmittelfilter (Produktselektor)
