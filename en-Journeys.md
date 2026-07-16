@@ -90,6 +90,18 @@ Number of route options retrieved from the transport service and stored as datap
 
 > **Object count:** Journeys are particularly object-heavy — each route option contains several legs, and every leg brings its own channels for line, origin and destination station, and remarks. The object count therefore grows with *number of connections × legs per route*. If the js-controller logs a warning about too many objects, raise the limit via the [Object Count Warning Limit](en-Configuration#object-count-warning-limit).
 
+#### Number of Transfers
+
+| Property | Value |
+|----------|-------|
+| Type | Dropdown |
+| Default | `-1` (backend decides) |
+| Values | `-1`, `0`, `1`, `2`, `3`, `4`, `5` |
+
+Limits the maximum number of transfers of the retrieved connections. `-1` leaves the decision to the backend (unlimited), `0` returns **direct connections only** (no transfers), values from `1` cap the result at that many transfers.
+
+> Applies uniformly across all backends: the selected value is passed to the client as the `transfers` option and mapped to the respective API parameter (HAFAS `maxChg`, MOTIS `maxTransfers`). So `0` always means "direct connections only".
+
 ---
 
 ## Transport Mode Filter (Product Selector)

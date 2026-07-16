@@ -90,6 +90,18 @@ Anzahl der Verbindungsoptionen (Routen), die vom Transportdienst abgerufen und a
 
 > **Objektanzahl:** Verbindungen sind besonders objektintensiv — jede Verbindungsoption enthält mehrere Teilstrecken (Legs), und jede Teilstrecke bringt eigene Channels für Linie, Start- und Zielstation sowie Hinweise mit. Die Objektzahl wächst also mit *Anzahl Verbindungen × Teilstrecken je Route*. Warnt der js-controller im Log über zu viele Objekte, lässt sich die Schwelle über die [Objektanzahl-Warnschwelle](Konfiguration#objektanzahl-warnschwelle) anheben.
 
+#### Anzahl Umstiege
+
+| Eigenschaft | Wert |
+|-------------|------|
+| Typ | Auswahlliste |
+| Standard | `-1` (Backend entscheidet) |
+| Werte | `-1`, `0`, `1`, `2`, `3`, `4`, `5` |
+
+Begrenzt die maximale Anzahl von Umstiegen der abgerufenen Verbindungen. `-1` überlässt die Entscheidung dem Backend (unbegrenzt), `0` liefert ausschließlich **Direktverbindungen** (umsteigefrei), Werte ab `1` begrenzen auf höchstens so viele Umstiege.
+
+> Gilt einheitlich für alle Backends: Der gewählte Wert wird als Option `transfers` an den Client übergeben und dort auf den jeweiligen API-Parameter abgebildet (HAFAS `maxChg`, MOTIS `maxTransfers`). `0` bedeutet also überall „nur Direktverbindungen".
+
 ---
 
 ## Verkehrsmittelfilter (Produktselektor)
