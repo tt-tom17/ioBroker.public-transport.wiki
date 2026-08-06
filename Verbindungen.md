@@ -77,6 +77,17 @@ Schaltet die Abfrage dieser Verbindung ein oder aus. Deaktivierte Verbindungen w
 
 Legt zusätzlich einen Channel vom Typ `timetable` mit allen für das NSPanel benötigten Datenpunkten an. Erfordert den [NSPanel Lovelace UI Adapter](NSPanel).
 
+#### Detail-Datenpunkte anlegen
+
+| Eigenschaft | Wert |
+|-------------|------|
+| Typ | Toggle (Ein/Aus) |
+| Standard | `aus` |
+
+Legt für jede Verbindung einzelne Datenpunkte an (`Journey_00 … Journey_NN` mit Linie, Ziel, Verspätung usw.). Ist die Option **aus**, werden nur `json`, `enabled` und die Zusammenfassung geschrieben — das spart bei vielen Einträgen sehr viele Objekte.
+
+> **Neu ab Version 1.1.0.** Der Schalter ist standardmäßig **aus**. Wer die einzelnen Datenpunkte in VIS oder in Skripten nutzt, muss ihn nach dem Update aktivieren — sonst bleiben sie leer. Siehe [Datenpunkte](Datenpunkte) und [FAQ](FAQ).
+
 #### Anzahl Verbindungen
 
 | Eigenschaft | Wert |

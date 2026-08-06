@@ -46,6 +46,26 @@ Node.js ≥ 22 sowie js-controller ≥ 7.0.6 sind erforderlich. Ältere Versione
 
 ---
 
+### Meine Datenpunkte `Departures_XX` / `Journey_XX` sind leer — was ist passiert?
+
+Seit **Version 1.1.0** sind die Detail-Datenpunkte optional, und der Schalter ist **standardmäßig aus**. Nach dem Update auf 1.1.0 werden sie deshalb nicht mehr befüllt.
+
+**Lösung:** In der Adapter-Konfiguration bei der jeweiligen Station bzw. Verbindung den Schalter **Detail-Datenpunkte anlegen** einschalten. Beim nächsten Abfrageintervall sind die Werte wieder da.
+
+Immer erhalten bleiben unabhängig vom Schalter: `json` (die vollständigen Rohdaten), `countDepartures`, `enabled` und `info`.
+
+### Wie räume ich nicht mehr benötigte Detail-Datenpunkte auf?
+
+Der Adapter **löscht sie nicht von selbst** — er setzt sie nur auf Standardwerte zurück. Das ist Absicht: An den Objekten können Historie, Skripte oder VIS-Bindings hängen, die ein automatisches Löschen mitreißen würde.
+
+Zum Aufräumen im Admin unter **Objekte**:
+
+1. Nach `public-transport.0.Stations` filtern
+2. Unterhalb der Station die Kanäle `Departures_00` … `Departures_NN` auswählen
+3. Über das Papierkorb-Symbol löschen — bei Verbindungen entsprechend `Journey_00` … unter `Journeys`
+
+Solange der Schalter **Detail-Datenpunkte anlegen** aus bleibt, werden sie nicht neu angelegt.
+
 ## Abfahrten
 
 ### Warum werden keine Abfahrten angezeigt (`countDepartures` = 0)?

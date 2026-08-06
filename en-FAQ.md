@@ -46,6 +46,26 @@ Node.js ≥ 22 and js-controller ≥ 7.0.6 are required. Older versions are not 
 
 ---
 
+### My `Departures_XX` / `Journey_XX` data points are empty — what happened?
+
+Since **version 1.1.0** the detail data points are optional, and the switch is **off by default**. After updating to 1.1.0 they are therefore no longer filled.
+
+**Solution:** In the adapter configuration, enable **Create detail data points** for that stop or journey. The values are back after the next polling interval.
+
+Kept regardless of the switch: `json` (the complete raw data), `countDepartures`, `enabled` and `info`.
+
+### How do I clean up detail data points I no longer need?
+
+The adapter **does not delete them by itself** — it only resets them to default values. This is intentional: history, scripts or VIS bindings may be attached to those objects, and automatic deletion would take them down with it.
+
+To clean up, in the admin under **Objects**:
+
+1. Filter for `public-transport.0.Stations`
+2. Below the stop, select the channels `Departures_00` … `Departures_NN`
+3. Delete them via the bin icon — for journeys accordingly `Journey_00` … under `Journeys`
+
+As long as **Create detail data points** stays off, they are not created again.
+
 ## Departures
 
 ### Why are no departures shown (`countDepartures` = 0)?

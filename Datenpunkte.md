@@ -61,6 +61,8 @@ Der Ordner der Station trägt als `name` den **eigenen Namen** (falls gesetzt) o
 
 Pro konfigurierter Abfahrt (0 bis Anzahl–1) wird ein Channel `Departures_XX` angelegt (zweistellig mit führender Null: `Departures_00`, `Departures_01`, …).
 
+> ⚠️ **Ab Version 1.1.0 nur mit aktiviertem Schalter.** Diese Datenpunkte entstehen nur, wenn bei dem Eintrag **Detail-Datenpunkte anlegen** eingeschaltet ist (Standard: aus). Ohne den Schalter bleiben `json`, `enabled` und die Zusammenfassung erhalten, die Einzeldatenpunkte werden nicht angelegt.
+
 #### Direkte States im Channel
 
 | Datenpunkt | Typ | Rolle | Beschreibung |
@@ -142,6 +144,8 @@ Ist die Station vom Typ `station`, werden zusätzlich die zugehörigen Haltepunk
 ### Journey_00 … Journey_NN
 
 Pro Verbindungsoption (0 bis Anzahl–1) wird ein Channel `Journey_XX` angelegt.
+
+> ⚠️ **Ab Version 1.1.0 nur mit aktiviertem Schalter.** Diese Datenpunkte entstehen nur, wenn bei dem Eintrag **Detail-Datenpunkte anlegen** eingeschaltet ist (Standard: aus). Ohne den Schalter bleiben `json`, `enabled` und die Zusammenfassung erhalten, die Einzeldatenpunkte werden nicht angelegt.
 
 #### Zusammenfassende States der Verbindung
 

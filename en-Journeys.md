@@ -77,6 +77,17 @@ Enables or disables querying this journey. Disabled journeys are skipped during 
 
 Creates an additional channel of type `timetable` with all datapoints required for NSPanel Lovelace UI. Requires the [NSPanel Lovelace UI adapter](en-NSPanel).
 
+#### Create detail data points
+
+| Property | Value |
+|----------|-------|
+| Type | Toggle (on/off) |
+| Default | `off` |
+
+Creates individual data points for each journey (`Journey_00 … Journey_NN` with line, destination, delay and so on). When the option is **off**, only `json`, `enabled` and the summary are written — this saves a large number of objects when many entries are configured.
+
+> **New in version 1.1.0.** The switch is **off** by default. If you use the individual data points in VIS or in scripts, enable it after updating — otherwise they stay empty. See [Data points](en-Datapoints) and [FAQ](en-FAQ).
+
 #### Number of Connections
 
 | Property | Value |

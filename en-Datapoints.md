@@ -61,6 +61,8 @@ The station folder uses the **custom name** (if set) or the station name from th
 
 For each configured departure (0 to count–1), a channel `Departures_XX` is created (two digits with leading zero: `Departures_00`, `Departures_01`, …).
 
+> ⚠️ **From version 1.1.0 only with the switch enabled.** These data points are only created when **Create detail data points** is enabled for that entry (default: off). Without the switch, `json`, `enabled` and the summary remain, but the individual data points are not created.
+
 #### Direct states in the channel
 
 | Datapoint | Type | Role | Description |
@@ -142,6 +144,8 @@ If the station is of type `station`, the associated stop points are additionally
 ### Journey_00 … Journey_NN
 
 For each journey option (0 to count–1), a channel `Journey_XX` is created.
+
+> ⚠️ **From version 1.1.0 only with the switch enabled.** These data points are only created when **Create detail data points** is enabled for that entry (default: off). Without the switch, `json`, `enabled` and the summary remain, but the individual data points are not created.
 
 #### Summary states of the journey
 
