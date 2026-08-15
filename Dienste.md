@@ -1,6 +1,6 @@
 # Transportdienste
 
-Der Adapter unterstützt drei verschiedene Transportdienste (Backends), die über das Profil-Dropdown in der [Konfiguration](Konfiguration) ausgewählt werden. Alle drei Dienste implementieren dieselbe interne Schnittstelle und liefern die gleichen Datenpunkte.
+Der Adapter unterstützt vier verschiedene Transportdienste (Backends), die über das Profil-Dropdown in der [Konfiguration](Konfiguration) ausgewählt werden. Alle Dienste implementieren dieselbe interne Schnittstelle und liefern die gleichen Datenpunkte.
 
 ---
 
@@ -15,6 +15,7 @@ Der Adapter unterstützt drei verschiedene Transportdienste (Backends), die übe
 | HAFAS – VMT | `hafas:vmt` | `hafas-client` | Thüringen |
 | Deutsche Bahn (Vendo) — **derzeit deaktiviert** | `vendo:db` | `db-vendo-client` | Deutschland |
 | MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | DE & Europa |
+| EFA – VRR | `efa:vrr` | — (eigene Anbindung) | Rhein-Ruhr |
 
 ---
 
@@ -102,6 +103,36 @@ Auch dieser Client wird mit aktiviertem Throttling (`withThrottling`) initialisi
 
 ---
 
+## EFA – VRR (`efa:vrr`)
+
+EFA (*Elektronische Fahrplanauskunft*) ist das Auskunftssystem der Firma Mentz, das viele deutsche Verkehrsverbünde einsetzen. Anders als bei HAFAS, Vendo und MOTIS gibt es dafür kein fertiges npm-Paket im hafas-client-Format — der Adapter spricht die Schnittstelle direkt an und übersetzt die Antworten intern ins gleiche Format wie bei den übrigen Diensten.
+
+**Verbund:** Verkehrsverbund Rhein-Ruhr (VRR) — einer der größten deutschen Verkehrsverbünde, deckt das Ruhrgebiet, Düsseldorf und den Niederrhein ab.
+
+**Verfügbare Verkehrsmittel:** national, regional, suburban, subway, tram, bus, ferry, cableCar
+
+> **Hinweis:** Die Adresse der Schnittstelle ist **nicht einstellbar** — sie gehört fest zum gewählten Verbund. Grund ist die Nutzungsvereinbarung: Der VRR gibt seine Schnittstelle unter Auflagen frei (s. [Datenquellen und Attribution](#datenquellen-und-attribution)), die der Adapter für seine Anwender miterfüllt. Ein frei eintragbarer Fremdserver würde dieses Einvernehmen aushebeln. Ein weiterer EFA-Verbund kommt deshalb über ein Adapter-Update hinzu, nicht über eine Einstellung.
+
+### Besonderheiten gegenüber den anderen Diensten
+
+- **Fußwege** zwischen zwei Umstiegen liefert EFA als eigenen Abschnitt mit — der Adapter erkennt und kennzeichnet sie.
+- **Produktfilter** wirken beim EFA-Backend erst nach dem Abruf (adapterseitig), weil die Verbünde die serverseitige Filterung unterschiedlich umsetzen. Das Ergebnis ist dasselbe, es werden nur etwas mehr Daten geholt.
+- **Nachtlinien** melden vereinzelt eine Soll-Abfahrt um 00:00 mit einer Ist-Zeit Stunden später. Der Adapter sortiert Abfahrten deshalb nach der tatsächlichen Zeit; die angezeigten Werte bleiben unverändert die des Verbunds.
+
+---
+
+## Datenquellen und Attribution
+
+Der Adapter hält keine eigenen Fahrplandaten vor, sondern fragt die Schnittstelle des jeweils eingestellten Verbunds ab. Es gelten die Nutzungsbedingungen des jeweiligen Betreibers.
+
+<a href="https://www.vrr.de"><img src="vrr-logo.svg" alt="Verkehrsverbund Rhein-Ruhr" height="70" align="left" hspace="12"></a>
+
+**EFA – VRR:** Die Fahrplandaten für das Verbundgebiet Rhein-Ruhr stammen vom [Verkehrsverbund Rhein-Ruhr (VRR)](https://www.vrr.de) und werden über dessen Open Service API bezogen. Der VRR bittet Anwendungen, die diese Schnittstelle nutzen, auf www.vrr.de zu verweisen und das Logo zu führen — der Adapter zeigt daher beides in den Instanz-Einstellungen an.
+
+<br clear="left">
+
+---
+
 ## Auswahl des richtigen Dienstes
 
 | Anwendungsfall | Empfehlung |
@@ -112,6 +143,7 @@ Auch dieser Client wird mit aktiviertem Throttling (`withThrottling`) initialisi
 | Rhein-Main-Gebiet (Frankfurt, Wiesbaden, Mainz) | `hafas:rmv` |
 | Thüringen | `hafas:vmt` |
 | Deutschlandweiter Fernverkehr (ICE/IC/RE/RB) | `motis:compat` — `vendo:db` ist derzeit deaktiviert |
+| Rhein-Ruhr (Ruhrgebiet, Düsseldorf, Niederrhein) | `efa:vrr` |
 | DE & Europa / andere Länder | `motis:compat` |
 
 ---

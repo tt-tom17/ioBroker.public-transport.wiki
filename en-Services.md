@@ -1,6 +1,6 @@
 # Transport Services
 
-The adapter supports three different transport service backends, selected via the profile dropdown in [Configuration](en-Configuration). All three services implement the same internal interface and provide the same datapoints.
+The adapter supports four different transport service backends, selected via the profile dropdown in [Configuration](en-Configuration). All services implement the same internal interface and provide the same datapoints.
 
 ---
 
@@ -15,6 +15,7 @@ The adapter supports three different transport service backends, selected via th
 | HAFAS – VMT | `hafas:vmt` | `hafas-client` | Thuringia |
 | Deutsche Bahn (Vendo) — **currently disabled** | `vendo:db` | `db-vendo-client` | Germany |
 | MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | Germany & Europe |
+| EFA – VRR | `efa:vrr` | — (built-in client) | Rhine-Ruhr |
 
 ---
 
@@ -102,6 +103,36 @@ This client is also initialised with throttling enabled (`withThrottling`) to li
 
 ---
 
+## EFA – VRR (`efa:vrr`)
+
+EFA (*Elektronische Fahrplanauskunft*) is the journey planning system by Mentz, used by many German transport associations. Unlike HAFAS, Vendo and MOTIS there is no ready-made npm package in the hafas-client format — the adapter talks to the interface directly and converts the responses internally into the same format as the other services.
+
+**Network:** Verkehrsverbund Rhein-Ruhr (VRR) — one of Germany's largest transport associations, covering the Ruhr area, Düsseldorf and the Lower Rhine.
+
+**Available products:** national, regional, suburban, subway, tram, bus, ferry, cableCar
+
+> **Note:** The interface address is **not configurable** — it is a fixed part of the selected network. The reason is the terms of use: The VRR grants access to its interface under conditions (see [Data Sources and Attribution](#data-sources-and-attribution)) which the adapter fulfils on behalf of its users. A freely enterable third-party server would undermine that agreement. Additional EFA networks therefore arrive with an adapter update, not through a setting.
+
+### Differences from the other services
+
+- **Footpaths** between two transfers are delivered by EFA as a separate leg — the adapter detects and marks them.
+- **Product filters** are applied by the adapter after fetching, because the associations implement server-side filtering differently. The result is the same, only slightly more data is retrieved.
+- **Night lines** occasionally report a scheduled departure at 00:00 with an actual time hours later. The adapter therefore sorts departures by the actual time; the displayed values remain exactly those of the association.
+
+---
+
+## Data Sources and Attribution
+
+The adapter does not hold any timetable data of its own — it queries the interface of whichever network is configured. The terms of use of the respective operator apply.
+
+<a href="https://www.vrr.de"><img src="vrr-logo.svg" alt="Verkehrsverbund Rhein-Ruhr" height="70" align="left" hspace="12"></a>
+
+**EFA – VRR:** Timetable data for the Rhine-Ruhr region is provided by the [Verkehrsverbund Rhein-Ruhr (VRR)](https://www.vrr.de) through its Open Service API. The VRR asks applications using this interface to link to www.vrr.de and to display its logo — the adapter therefore shows both in the instance settings.
+
+<br clear="left">
+
+---
+
 ## Choosing the Right Service
 
 | Use case | Recommendation |
@@ -112,6 +143,7 @@ This client is also initialised with throttling enabled (`withThrottling`) to li
 | Rhine-Main region (Frankfurt, Wiesbaden, Mainz) | `hafas:rmv` |
 | Thuringia | `hafas:vmt` |
 | Germany-wide long-distance (ICE/IC/RE/RB) | `motis:compat` — `vendo:db` is currently disabled |
+| Rhine-Ruhr (Ruhr area, Düsseldorf, Lower Rhine) | `efa:vrr` |
 | Germany & Europe / other countries | `motis:compat` |
 
 ---
