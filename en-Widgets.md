@@ -148,6 +148,56 @@ Example: `public-transport.0.Journeys.home_work.json`
 
 ---
 
+## Enabling Diagnostic Output
+
+Both widgets can log in detail what they are doing — in particular **why a departure is shown or hidden**. This output is **off by default** so that the browser console stays quiet during normal operation: the table is rebuilt on every update, which would otherwise mean dozens of lines continuously.
+
+**How to turn it on:**
+
+1. Open the VIS view containing the widget in your browser.
+2. Open the developer tools — **F12** (Chrome, Edge, Firefox) or ⌥⌘I (Safari, needs to be enabled in the settings first).
+3. Switch to the **Console** tab, type the following line and press Enter:
+
+   ```js
+   publicTransportDebug = true
+   ```
+
+4. **Reload the page** (F5). The diagnostic lines appear from now on.
+
+**To turn it off again:** enter the same line with `false` and reload. The setting only applies to the current tab anyway and is gone once you close it.
+
+> **Note:** Actual error messages (red) are shown **at all times**, even with diagnostics off. So if something appears there, it is relevant in any case.
+
+On load each widget writes its own version to the console, for example:
+
+```
+Version public-transportDepTt: 0.0.7
+Version public-transportConnections: 0.0.10
+```
+
+Those lines always appear and are independent of the adapter version. Please include them when reporting a problem — they show which build of the widget is actually running in the browser. That is not a given: VIS can hold on to widget files quite stubbornly, so an old version may still be served after an adapter update. If the version does not match what you expect, force a reload with **Ctrl+F5** (macOS: ⇧⌘R).
+
+### What the output tells you
+
+Lines are prefixed with `[DepTt]` (departure table) or `[Connections]` (connections table); the product filter reports as `[DepTt Filter]`. For each departure it states:
+
+| Field | Meaning |
+|---|---|
+| `roh` | product name exactly as the transport network reports it (e.g. `regional-express`) |
+| `Config-Schlüssel` | the same name in the spelling used by the adapter configuration (`regionalExpress`) |
+| `Config-Wert` | what the station configuration holds: `true`, `false` — or `KEIN SOLCHER SCHLÜSSEL` (no such key) |
+| `angezeigt` | whether the departure makes it into the table |
+
+### When departures are missing
+
+If a departure shows **`KEIN SOLCHER SCHLÜSSEL`**, the station configuration does not know the reported means of transport — the departure disappears **even though you never deselected it**. This is always a bug in the adapter, not a configuration issue.
+
+In that case a yellow warning is shown as well, listing every affected product and the known keys. It appears **even with diagnostics turned off**. Please copy that warning verbatim into an [issue](https://github.com/tt-tom17/ioBroker.public-transport/issues) — it already contains everything needed for a fix: the reported product, how many departures are affected, and the list of expected keys.
+
+If all values are `false` instead, it is simply the configuration: those means of transport are deselected for this station (see [Configure Departures](en-Departures)).
+
+---
+
 ## See Also
 
 - [Configure Departures](en-Departures)

@@ -148,6 +148,58 @@ Beispiel: `public-transport.0.Journeys.home_work.json`
 
 ---
 
+## Diagnose-Ausgaben einschalten
+
+> **Ab Adapter-Version 1.1.0.** In älteren Versionen protokollieren die Widgets ununterbrochen in die Browser-Konsole; einen Schalter dafür gibt es dort nicht.
+
+Beide Widgets können ausführlich protokollieren, was sie tun — insbesondere, **warum eine Abfahrt angezeigt oder ausgeblendet wird**. Diese Ausgaben sind normalerweise **abgeschaltet**, damit die Browser-Konsole im Betrieb ruhig bleibt: Die Tafel wird bei jeder Aktualisierung neu aufgebaut, das wären sonst dauerhaft Dutzende Zeilen.
+
+**So schaltest du sie ein:**
+
+1. Die VIS-Ansicht mit dem Widget im Browser öffnen.
+2. Entwicklerwerkzeuge öffnen — **F12** (Chrome, Edge, Firefox) bzw. ⌥⌘I (Safari, muss vorher in den Einstellungen freigeschaltet werden).
+3. Auf den Reiter **Konsole** wechseln, folgende Zeile eintippen und mit Enter bestätigen:
+
+   ```js
+   publicTransportDebug = true
+   ```
+
+4. **Die Seite neu laden** (F5). Ab jetzt erscheinen die Diagnosezeilen.
+
+**Wieder ausschalten:** dieselbe Zeile mit `false` eingeben und neu laden. Die Einstellung gilt ohnehin nur für den aktuellen Tab und ist nach dem Schließen weg.
+
+> **Hinweis:** Echte Fehlermeldungen (rot) erscheinen **immer**, auch bei ausgeschalteter Diagnose. Wenn dort etwas steht, ist es also in jedem Fall relevant.
+
+Gleich beim Laden schreibt jedes Widget seine eigene Version in die Konsole, etwa:
+
+```
+Version public-transportDepTt: 0.0.7
+Version public-transportConnections: 0.0.10
+```
+
+Diese Zeilen erscheinen **immer** und sind unabhängig von der Adapter-Version. Bitte gib sie bei einer Fehlermeldung mit an — daran ist erkennbar, welcher Stand des Widgets tatsächlich im Browser läuft. Das ist nicht selbstverständlich: VIS hält Widget-Dateien mitunter hartnäckig im Cache, sodass nach einem Adapter-Update noch die alte Fassung ausgeliefert wird. Passt die Version nicht zur erwarteten, hilft ein erzwungenes Neuladen mit **Strg+F5** (macOS: ⇧⌘R).
+
+### Was in den Ausgaben steht
+
+Die Zeilen sind mit `[DepTt]` (Abfahrtstafel) bzw. `[Connections]` (Verbindungstabelle) gekennzeichnet; der Produktfilter meldet sich als `[DepTt Filter]`. Je Abfahrt wird ausgewiesen:
+
+| Angabe | Bedeutung |
+|---|---|
+| `roh` | Produktname, wie ihn der Verkehrsverbund liefert (z. B. `regional-express`) |
+| `Config-Schlüssel` | derselbe Name in der Schreibweise der Adapter-Konfiguration (`regionalExpress`) |
+| `Config-Wert` | was in der Stationskonfiguration steht: `true`, `false` — oder `KEIN SOLCHER SCHLÜSSEL` |
+| `angezeigt` | ob die Abfahrt in der Tafel landet |
+
+### Wenn Abfahrten fehlen
+
+Steht bei einer Abfahrt **`KEIN SOLCHER SCHLÜSSEL`**, dann kennt die Stationskonfiguration das gemeldete Verkehrsmittel nicht — die Abfahrt verschwindet, **ohne dass du sie je abgewählt hast**. Das ist immer ein Fehler im Adapter und keine Einstellungssache.
+
+In diesem Fall erscheint zusätzlich eine gelbe Warnung, die alle betroffenen Produkte und die bekannten Schlüssel auflistet. Sie wird **auch ohne eingeschaltete Diagnose** angezeigt. Bitte diese Warnung im Wortlaut in ein [Issue](https://github.com/tt-tom17/ioBroker.public-transport/issues) kopieren — sie enthält bereits alles, was zur Behebung nötig ist: das gemeldete Produkt, die Anzahl der betroffenen Fahrten und die Liste der erwarteten Schlüssel.
+
+Sind dagegen alle Werte `false`, ist es schlicht die Konfiguration: Die betreffenden Verkehrsmittel sind bei dieser Station abgewählt (siehe [Abfahrten konfigurieren](Abfahrten)).
+
+---
+
 ## Weiterführende Links
 
 - [Abfahrten konfigurieren](Abfahrten)
