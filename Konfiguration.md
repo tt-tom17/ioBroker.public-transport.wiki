@@ -27,6 +27,8 @@ Der Tab **„Konfiguration"** ist in zwei Abschnitte unterteilt: **Client Konfig
 | HAFAS - VMT (Thüringen) | `hafas:vmt` | HAFAS | vmt |
 | Vendo - Deutsche Bahn *(deaktiviert, nicht auswählbar)* | `vendo:db` | Vendo | db |
 | MOTIS - Transitous (DE & Europa) | `motis:compat` | MOTIS | compat |
+| EFA - VRR (Rhein-Ruhr) | `efa:vrr` | EFA | vrr |
+| TRIAS - MobiData BW (Baden-Württemberg) | `trias:bw` | TRIAS | bw |
 
 > **Hinweis:** Die Option „Vendo - Deutsche Bahn" ist seit Version 0.10.0 im Dropdown ausgegraut, da der db-vendo-Endpoint der Deutschen Bahn mit `OPS_BLOCKED` antwortet (serverseitige Sperre). Bestehende Instanzen, die noch auf `vendo:db` stehen, erhalten keine Daten mehr und müssen auf ein anderes Profil umgestellt werden — siehe [Transportdienste](Dienste).
 
@@ -42,6 +44,20 @@ Der Tab **„Konfiguration"** ist in zwei Abschnitte unterteilt: **Client Konfig
 Optionaler Name, der als User-Agent-Bezeichner für die API-Anfragen gesetzt wird (z.B. `mein-iobroker`). Wird das Feld leer gelassen, verwendet der Adapter einen automatisch generierten Namen (`iobroker-public-transport-{zufällig}`).
 
 > Dieser Wert hat keinen Einfluss auf die abgerufenen Daten.
+
+### TRIAS-Zugangsschlüssel
+
+| Eigenschaft | Wert |
+|-------------|------|
+| Typ | Passwortfeld (Pflichtfeld) |
+| Sichtbar | nur bei einem TRIAS-Dienst, derzeit `trias:bw` |
+| Standard | leer |
+
+Persönlicher Zugangsschlüssel (`RequestorRef`) des TRIAS-Anbieters. Für MobiData BW formlos per E-Mail an `mobidata-bw@nvbw.de` anfragen — die nötigen Angaben stehen unter [Transportdienste](Dienste).
+
+Der Wert wird verschlüsselt in der Instanz-Konfiguration abgelegt und im Log maskiert. Solange er fehlt, startet der Adapter nicht.
+
+> **Beim Umstieg von einer älteren Testversion:** Wurde der Schlüssel früher unverschlüsselt gespeichert, einmal neu eintragen und speichern.
 
 ---
 

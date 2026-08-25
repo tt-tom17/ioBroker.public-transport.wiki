@@ -26,6 +26,8 @@ The **"Configuration"** tab is divided into two sections: **Client Configuration
 | HAFAS - VMT (Thuringia) | `hafas:vmt` | HAFAS | vmt |
 | Vendo - Deutsche Bahn *(disabled, not selectable)* | `vendo:db` | Vendo | db |
 | MOTIS - Transitous (DE & Europe) | `motis:compat` | MOTIS | compat |
+| EFA - VRR (Rhine-Ruhr) | `efa:vrr` | EFA | vrr |
+| TRIAS - MobiData BW (Baden-Württemberg) | `trias:bw` | TRIAS | bw |
 
 > **Note:** The "Vendo - Deutsche Bahn" option has been greyed out in the dropdown since version 0.10.0, because Deutsche Bahn's db-vendo endpoint returns `OPS_BLOCKED` (server-side block). Existing instances still configured for `vendo:db` no longer receive data and must be switched to another profile — see [Transport Services](en-Services).
 
@@ -41,6 +43,20 @@ The **"Configuration"** tab is divided into two sections: **Client Configuration
 Optional name set as the User-Agent identifier for API requests (e.g. `my-iobroker`). If left empty, the adapter uses an automatically generated name (`iobroker-public-transport-{random}`).
 
 > This value has no effect on the retrieved data.
+
+### TRIAS access key
+
+| Property | Value |
+|----------|-------|
+| Type | Password field (required) |
+| Visible | only for a TRIAS service, currently `trias:bw` |
+| Default | empty |
+
+Personal access key (`RequestorRef`) issued by the TRIAS provider. For MobiData BW, request one informally by e-mail to `mobidata-bw@nvbw.de` — the details needed are listed under [Transport Services](en-Services).
+
+The value is stored encrypted in the instance configuration and masked in the log. As long as it is missing, the adapter does not start.
+
+> **When coming from an earlier test version:** if the key used to be stored in plain text, enter it once more and save.
 
 ---
 

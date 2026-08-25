@@ -1,6 +1,6 @@
 # Transport Services
 
-The adapter supports four different transport service backends, selected via the profile dropdown in [Configuration](en-Configuration). All services implement the same internal interface and provide the same datapoints.
+The adapter supports five different transport service backends, selected via the profile dropdown in [Configuration](en-Configuration). All services implement the same internal interface and provide the same datapoints.
 
 ---
 
@@ -16,6 +16,7 @@ The adapter supports four different transport service backends, selected via the
 | Deutsche Bahn (Vendo) — **currently disabled** | `vendo:db` | `db-vendo-client` | Germany |
 | MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | Germany & Europe |
 | EFA – VRR | `efa:vrr` | — (built-in client) | Rhine-Ruhr |
+| TRIAS – MobiData BW | `trias:bw` | — (built-in client) | Baden-Württemberg |
 
 ---
 
@@ -121,6 +122,36 @@ EFA (*Elektronische Fahrplanauskunft*) is the journey planning system by Mentz, 
 
 ---
 
+## TRIAS – MobiData BW (`trias:bw`)
+
+TRIAS (*Travellers Realtime Information and Advisory Standard*, VDV specification 431-2) is an XML standard several German transport authorities use to publish their journey planning data. As with EFA there is no ready-made npm package in the hafas-client format — the adapter talks to the interface directly and converts the responses internally into the same format as the other services.
+
+**Network:** MobiData BW, run by the [Nahverkehrsgesellschaft Baden-Württemberg (NVBW)](https://www.nvbw.de) — a state-wide service covering all of Baden-Württemberg, including VVS (Stuttgart), KVV (Karlsruhe), naldo and DING.
+
+**Available products:** national, regional, suburban, subway, tram, bus, ferry, cableCar
+
+### ⚠️ Your own access key is required
+
+Unlike every other service this backend needs a **personal access key**. TRIAS providers issue it per user (`RequestorRef`); a shared key shipped with the adapter is not permitted.
+
+How to obtain one for MobiData BW:
+
+1. Send an informal e-mail to **mobidata-bw@nvbw.de**
+2. State your full name, your address, a contact e-mail address and a short description of what you intend to do with the data
+3. Enter the key you receive in the [settings](en-Configuration) under **"TRIAS access key"**
+
+The key is stored encrypted in the instance configuration and appears masked even in the debug log. **Without a key the adapter deliberately refuses to start** — the server would answer every request with HTTP 403, and noticing that only at the first poll would be unnecessarily late.
+
+### Differences from the other services
+
+- **Product filters and the time window** are sent with the request, unlike in the EFA backend. Both limits are soft on the server side, so the adapter filters the result again afterwards.
+- **Footpaths** are delivered as separate legs, including the walk to the first and from the last stop. The adapter takes over their times and the distance in metres.
+- **Transfers** are not a leg of their own but follow from consecutive rides; the number comes from the `Interchanges` field of the journey.
+- **Journeys that have already departed** are part of the answer as well, even for a request starting "now". The adapter drops them before cutting the list to the requested count.
+- **There is no empty answer:** if nothing runs within the time window, TRIAS reports an error code instead of an empty list. The adapter treats this as an empty result and writes an info line to the log — at night, or at a stop with little service, this is normal and not a defect.
+
+---
+
 ## Data Sources and Attribution
 
 The adapter does not hold any timetable data of its own — it queries the interface of whichever network is configured. The terms of use of the respective operator apply.
@@ -130,6 +161,8 @@ The adapter does not hold any timetable data of its own — it queries the inter
 **EFA – VRR:** Timetable data for the Rhine-Ruhr region is provided by the [Verkehrsverbund Rhein-Ruhr (VRR)](https://www.vrr.de) through its Open Service API. The VRR asks applications using this interface to link to www.vrr.de and to display its logo — the adapter therefore shows both in the instance settings.
 
 <br clear="left">
+
+**TRIAS – MobiData BW:** Timetable data for Baden-Württemberg is provided by the [Nahverkehrsgesellschaft Baden-Württemberg (NVBW)](https://www.nvbw.de) via MobiData BW. The NVBW asks applications to credit the source as "Daten der NVBW" with a link to its website — the adapter shows both in the instance settings. Unlike the VRR, no logo is required.
 
 ---
 
@@ -144,6 +177,7 @@ The adapter does not hold any timetable data of its own — it queries the inter
 | Thuringia | `hafas:vmt` |
 | Germany-wide long-distance (ICE/IC/RE/RB) | `motis:compat` — `vendo:db` is currently disabled |
 | Rhine-Ruhr (Ruhr area, Düsseldorf, Lower Rhine) | `efa:vrr` |
+| Baden-Württemberg (Stuttgart, Karlsruhe, Freiburg …) | `trias:bw` — access key required |
 | Germany & Europe / other countries | `motis:compat` |
 
 ---

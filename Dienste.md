@@ -1,6 +1,6 @@
 # Transportdienste
 
-Der Adapter unterstützt vier verschiedene Transportdienste (Backends), die über das Profil-Dropdown in der [Konfiguration](Konfiguration) ausgewählt werden. Alle Dienste implementieren dieselbe interne Schnittstelle und liefern die gleichen Datenpunkte.
+Der Adapter unterstützt fünf verschiedene Transportdienste (Backends), die über das Profil-Dropdown in der [Konfiguration](Konfiguration) ausgewählt werden. Alle Dienste implementieren dieselbe interne Schnittstelle und liefern die gleichen Datenpunkte.
 
 ---
 
@@ -16,6 +16,7 @@ Der Adapter unterstützt vier verschiedene Transportdienste (Backends), die übe
 | Deutsche Bahn (Vendo) — **derzeit deaktiviert** | `vendo:db` | `db-vendo-client` | Deutschland |
 | MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | DE & Europa |
 | EFA – VRR | `efa:vrr` | — (eigene Anbindung) | Rhein-Ruhr |
+| TRIAS – MobiData BW | `trias:bw` | — (eigene Anbindung) | Baden-Württemberg |
 
 ---
 
@@ -121,6 +122,36 @@ EFA (*Elektronische Fahrplanauskunft*) ist das Auskunftssystem der Firma Mentz, 
 
 ---
 
+## TRIAS – MobiData BW (`trias:bw`)
+
+TRIAS (*Travellers Realtime Information and Advisory Standard*, VDV-Schrift 431-2) ist ein XML-Standard, über den mehrere deutsche Aufgabenträger ihre Fahrplanauskunft anbieten. Wie bei EFA gibt es dafür kein fertiges npm-Paket im hafas-client-Format — der Adapter spricht die Schnittstelle direkt an und übersetzt die Antworten intern ins gleiche Format wie bei den übrigen Diensten.
+
+**Verbund:** MobiData BW der [Nahverkehrsgesellschaft Baden-Württemberg (NVBW)](https://www.nvbw.de) — eine landesweite Auskunft für ganz Baden-Württemberg, einschließlich VVS (Stuttgart), KVV (Karlsruhe), naldo und DING.
+
+**Verfügbare Verkehrsmittel:** national, regional, suburban, subway, tram, bus, ferry, cableCar
+
+### ⚠️ Eigener Zugangsschlüssel nötig
+
+Anders als bei allen anderen Diensten braucht dieses Backend einen **persönlichen Zugangsschlüssel**. TRIAS-Anbieter vergeben ihn je Anwender (`RequestorRef`); ein mit dem Adapter mitgelieferter Sammelschlüssel ist nicht zulässig.
+
+So bekommst du ihn für MobiData BW:
+
+1. Formlose E-Mail an **mobidata-bw@nvbw.de**
+2. Inhalt: vollständiger Name, Anschrift, Kontakt-E-Mail-Adresse und eine kurze Beschreibung, wofür du die Daten nutzen möchtest
+3. Den zugesandten Schlüssel in den [Einstellungen](Konfiguration) unter **„TRIAS-Zugangsschlüssel"** eintragen
+
+Der Schlüssel wird verschlüsselt in der Instanz-Konfiguration abgelegt und erscheint auch im Debug-Log nur maskiert. **Ohne Schlüssel startet der Adapter bewusst nicht** — der Server würde jede Anfrage mit HTTP 403 beantworten, und das erst beim ersten Abruf zu bemerken wäre unnötig spät.
+
+### Besonderheiten gegenüber den anderen Diensten
+
+- **Produktfilter und Zeitfenster** gehen bereits mit der Anfrage an den Server, anders als beim EFA-Backend. Beide Grenzen sind serverseitig weich, deshalb filtert der Adapter das Ergebnis zusätzlich nach.
+- **Fußwege** liefert TRIAS als eigene Abschnitte — auch als Zu- und Abgang am Anfang oder Ende einer Verbindung. Der Adapter übernimmt Zeiten und Weglänge.
+- **Umstiege** stehen nicht als eigener Abschnitt in der Antwort, sondern ergeben sich aus aufeinanderfolgenden Fahrten; die Anzahl kommt aus dem Feld `Interchanges` der Verbindung.
+- **Bereits abgefahrene Verbindungen** liefert der Server mit — auch bei einer Anfrage ab „jetzt". Der Adapter sortiert sie aus, bevor er die Liste auf die gewünschte Anzahl kürzt.
+- **Keine leere Antwort:** Gibt es im Zeitfenster nichts, meldet TRIAS das als Fehlercode statt mit einer leeren Liste. Der Adapter wertet das als leeres Ergebnis und schreibt eine Info-Zeile ins Log — nachts an einer schwach bedienten Haltestelle ist das der Normalfall und kein Defekt.
+
+---
+
 ## Datenquellen und Attribution
 
 Der Adapter hält keine eigenen Fahrplandaten vor, sondern fragt die Schnittstelle des jeweils eingestellten Verbunds ab. Es gelten die Nutzungsbedingungen des jeweiligen Betreibers.
@@ -130,6 +161,8 @@ Der Adapter hält keine eigenen Fahrplandaten vor, sondern fragt die Schnittstel
 **EFA – VRR:** Die Fahrplandaten für das Verbundgebiet Rhein-Ruhr stammen vom [Verkehrsverbund Rhein-Ruhr (VRR)](https://www.vrr.de) und werden über dessen Open Service API bezogen. Der VRR bittet Anwendungen, die diese Schnittstelle nutzen, auf www.vrr.de zu verweisen und das Logo zu führen — der Adapter zeigt daher beides in den Instanz-Einstellungen an.
 
 <br clear="left">
+
+**TRIAS – MobiData BW:** Die Fahrplandaten für Baden-Württemberg stammen von der [Nahverkehrsgesellschaft Baden-Württemberg (NVBW)](https://www.nvbw.de) und werden über MobiData BW bezogen. Die NVBW bittet Anwendungen, die Quelle als „Daten der NVBW" mit einem Verweis auf ihre Webseite anzugeben — der Adapter zeigt beides in den Instanz-Einstellungen an. Ein Logo wird, anders als beim VRR, nicht verlangt.
 
 ---
 
@@ -144,6 +177,7 @@ Der Adapter hält keine eigenen Fahrplandaten vor, sondern fragt die Schnittstel
 | Thüringen | `hafas:vmt` |
 | Deutschlandweiter Fernverkehr (ICE/IC/RE/RB) | `motis:compat` — `vendo:db` ist derzeit deaktiviert |
 | Rhein-Ruhr (Ruhrgebiet, Düsseldorf, Niederrhein) | `efa:vrr` |
+| Baden-Württemberg (Stuttgart, Karlsruhe, Freiburg …) | `trias:bw` — Zugangsschlüssel nötig |
 | DE & Europa / andere Länder | `motis:compat` |
 
 ---

@@ -196,6 +196,8 @@ Alle Produkte die deaktiviert sind, werden bei der Abfrage herausgefiltert und n
 | VMT (hafas:vmt) | longDistanceTrain, regionalTrain, tram, bus |
 | Deutsche Bahn (vendo:db) — *derzeit deaktiviert* | nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram, taxi |
 | MOTIS/Transitous (motis:compat) | nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram |
+| EFA – VRR (efa:vrr) | national, regional, suburban, subway, tram, bus, ferry, cableCar |
+| TRIAS – MobiData BW (trias:bw) | national, regional, suburban, subway, tram, bus, ferry, cableCar |
 
 ---
 
