@@ -132,7 +132,7 @@ TRIAS (*Travellers Realtime Information and Advisory Standard*, VDV specificatio
 
 ### ⚠️ Your own access key is required
 
-Unlike every other service this backend needs a **personal access key**. TRIAS providers issue it per user (`RequestorRef`); a shared key shipped with the adapter is not permitted.
+Unlike every other service this backend needs a **personal access key** (`RequestorRef`). MobiData BW issues it per user; a shared key shipped with the adapter is not permitted there. Other TRIAS providers may handle this differently.
 
 How to obtain one for MobiData BW:
 

@@ -132,7 +132,7 @@ TRIAS (*Travellers Realtime Information and Advisory Standard*, VDV-Schrift 431-
 
 ### ⚠️ Eigener Zugangsschlüssel nötig
 
-Anders als bei allen anderen Diensten braucht dieses Backend einen **persönlichen Zugangsschlüssel**. TRIAS-Anbieter vergeben ihn je Anwender (`RequestorRef`); ein mit dem Adapter mitgelieferter Sammelschlüssel ist nicht zulässig.
+Anders als bei allen anderen Diensten braucht dieses Backend einen **persönlichen Zugangsschlüssel** (`RequestorRef`). MobiData BW vergibt ihn je Anwender; ein mit dem Adapter mitgelieferter Sammelschlüssel ist dort nicht zulässig. Andere TRIAS-Anbieter können das anders handhaben.
 
 So bekommst du ihn für MobiData BW:
 
