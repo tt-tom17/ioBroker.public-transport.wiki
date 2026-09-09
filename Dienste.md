@@ -13,7 +13,6 @@ Der Adapter unterstützt fünf verschiedene Transportdienste (Backends), die üb
 | HAFAS – VBN | `hafas:vbn` | `hafas-client` | Bremen/Niedersachsen |
 | HAFAS – RMV | `hafas:rmv` | `hafas-client` | Rhein-Main/Mainz |
 | HAFAS – VMT | `hafas:vmt` | `hafas-client` | Thüringen |
-| Deutsche Bahn (Vendo) — **derzeit deaktiviert** | `vendo:db` | `db-vendo-client` | Deutschland |
 | MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | DE & Europa |
 | EFA – VRR | `efa:vrr` | — (eigene Anbindung) | Rhein-Ruhr |
 | TRIAS – MobiData BW | `trias:bw` | — (eigene Anbindung) | Baden-Württemberg |
@@ -72,21 +71,9 @@ Der `clientName` kann optional in den [Einstellungen](Konfiguration#einstellunge
 
 ---
 
-## Deutsche Bahn – Vendo (`vendo:db`) — derzeit deaktiviert
+## Deutsche Bahn – Vendo (`vendo:db`) — entfernt in 1.4.0
 
-> **Dieses Profil ist seit Adapter-Version 0.10.0 deaktiviert und im Profil-Dropdown nicht auswählbar.** Der db-vendo-Endpoint der Deutschen Bahn beantwortet die Anfragen des Adapters mit `OPS_BLOCKED` (serverseitige Sperre), es kommen also keine Daten mehr an. Die Implementierung bleibt im Adapter erhalten; sobald die API wieder nutzbar ist, wird das Profil erneut freigeschaltet. Für deutschlandweite Abfragen ist bis dahin `motis:compat` (Transitous) die Alternative.
-
-Für den Fernverkehr der Deutschen Bahn nutzt der Adapter das Paket [`db-vendo-client`](https://github.com/public-transport/db-vendo-client). Dieses kommuniziert mit dem DB Vendo-System (offizielle DB-API) und deckt das gesamte Streckennetz der Deutschen Bahn ab.
-
-**Profil:** `db` (aus `db-vendo-client/p/db`)
-
-**Verfügbare Verkehrsmittel:** nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram, taxi
-
-> **Hinweis:** Das `vendo:db`-Profil ist speziell für das DB-Netz optimiert und lieferte häufig detailliertere Gleisangaben als HAFAS — solange die Sperre besteht, lässt es sich jedoch nicht nutzen.
-
-### Throttling
-
-Auch dieser Client wird mit aktiviertem Throttling initialisiert.
+> **Der Client „Vendo - Deutsche Bahn" wurde mit Adapter-Version 1.4.0 entfernt.** Der db-vendo-Endpoint der Deutschen Bahn hatte die Anfragen des Adapters seit Monaten mit `OPS_BLOCKED` beantwortet (serverseitige Sperre); die Option war deshalb schon seit 0.10.0 deaktiviert. Eine Instanz, die noch auf `vendo:db` steht, startet nicht mehr, sondern meldet im Log, dass ein anderer Dienst gewählt werden muss — deutschlandweit `motis:compat` (Transitous), regional das passende HAFAS-, EFA- oder TRIAS-Profil. In den Instanz-Einstellungen erscheint der alte Wert als „nicht mehr verfügbar", bis ein anderer Dienst ausgewählt wird. Siehe auch [FAQ](FAQ).
 
 ---
 
@@ -100,13 +87,13 @@ Auch dieser Client wird mit aktiviertem Throttling (`withThrottling`) initialisi
 
 **Verfügbare Verkehrsmittel:** nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram
 
-> **Hinweis:** Transitous ist ein community-Dienst. Verfügbarkeit und Datenqualität können je nach Region variieren. In den abgedeckten Verbundgebieten und in Österreich liefern die dedizierten HAFAS-Profile in der Regel zuverlässigere Ergebnisse. Da `vendo:db` derzeit deaktiviert ist, ist `motis:compat` die einzige deutschlandweite Option.
+> **Hinweis:** Transitous ist ein community-Dienst. Verfügbarkeit und Datenqualität können je nach Region variieren. In den abgedeckten Verbundgebieten und in Österreich liefern die dedizierten HAFAS-Profile in der Regel zuverlässigere Ergebnisse. `motis:compat` ist die einzige deutschlandweite Option.
 
 ---
 
 ## EFA – VRR (`efa:vrr`)
 
-EFA (*Elektronische Fahrplanauskunft*) ist das Auskunftssystem der Firma Mentz, das viele deutsche Verkehrsverbünde einsetzen. Anders als bei HAFAS, Vendo und MOTIS gibt es dafür kein fertiges npm-Paket im hafas-client-Format — der Adapter spricht die Schnittstelle direkt an und übersetzt die Antworten intern ins gleiche Format wie bei den übrigen Diensten.
+EFA (*Elektronische Fahrplanauskunft*) ist das Auskunftssystem der Firma Mentz, das viele deutsche Verkehrsverbünde einsetzen. Anders als bei HAFAS und MOTIS gibt es dafür kein fertiges npm-Paket im hafas-client-Format — der Adapter spricht die Schnittstelle direkt an und übersetzt die Antworten intern ins gleiche Format wie bei den übrigen Diensten.
 
 **Verbund:** Verkehrsverbund Rhein-Ruhr (VRR) — einer der größten deutschen Verkehrsverbünde, deckt das Ruhrgebiet, Düsseldorf und den Niederrhein ab.
 
@@ -175,7 +162,7 @@ Der Adapter hält keine eigenen Fahrplandaten vor, sondern fragt die Schnittstel
 | Bremen und Niedersachsen | `hafas:vbn` |
 | Rhein-Main-Gebiet (Frankfurt, Wiesbaden, Mainz) | `hafas:rmv` |
 | Thüringen | `hafas:vmt` |
-| Deutschlandweiter Fernverkehr (ICE/IC/RE/RB) | `motis:compat` — `vendo:db` ist derzeit deaktiviert |
+| Deutschlandweiter Fernverkehr (ICE/IC/RE/RB) | `motis:compat` |
 | Rhein-Ruhr (Ruhrgebiet, Düsseldorf, Niederrhein) | `efa:vrr` |
 | Baden-Württemberg (Stuttgart, Karlsruhe, Freiburg …) | `trias:bw` — Zugangsschlüssel nötig |
 | DE & Europa / andere Länder | `motis:compat` |

@@ -8,7 +8,7 @@
 
 | Region | Recommended service/profile |
 |--------|----------------------------|
-| Germany (DB, IC, ICE, regional trains) | `MOTIS Transitous (compat)` — `Vendo (DB)` is currently disabled |
+| Germany (DB, IC, ICE, regional trains) | `MOTIS Transitous (compat)` |
 | Berlin & Brandenburg (BVG, S-Bahn) | `HAFAS – VBB` |
 | Austria (ÖBB) | `HAFAS – ÖBB` |
 | Northern Germany (VBN, Bremen/Lower Saxony) | `HAFAS – VBN` |
@@ -20,11 +20,11 @@ For more details: [Transport Services](en-Services)
 
 ---
 
-### Why can't I select "Vendo - Deutsche Bahn"?
+### "Vendo - Deutsche Bahn" is gone — what now?
 
-The option has been deliberately disabled since adapter version 0.10.0: Deutsche Bahn's db-vendo endpoint answers the adapter's requests with `OPS_BLOCKED` — a server-side block the adapter cannot work around. Rather than letting queries run into nothing, the profile is greyed out in the dropdown.
+The client was removed in adapter version 1.4.0. Deutsche Bahn's db-vendo endpoint had been answering the adapter's requests with `OPS_BLOCKED` for months — a server-side block the adapter cannot work around. The option had therefore been greyed out since 0.10.0; with 1.4.0 the code for it is gone from the adapter.
 
-If you previously used `vendo:db`, switch the instance to another profile — `motis:compat` (Transitous) for Germany-wide coverage, or the matching HAFAS profile for regional coverage. The option will be re-enabled once the block is lifted; the code for it stays in the adapter.
+An instance still set to `vendo:db` no longer starts after the update; instead it writes a corresponding message to the log. In the instance settings the old value is shown as "no longer available": simply select another service there — `motis:compat` (Transitous) for Germany-wide coverage, or the matching HAFAS, EFA or TRIAS profile for regional coverage — and save. Keep in mind that another service is another data source: stop IDs and product names may differ, see [Transport Services](en-Services).
 
 ---
 

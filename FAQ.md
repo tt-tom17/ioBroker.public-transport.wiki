@@ -8,7 +8,7 @@
 
 | Region | Empfohlener Dienst/Profil |
 |--------|--------------------------|
-| Deutschland (DB, IC, ICE, Regionalzüge) | `MOTIS Transitous (compat)` — `Vendo (DB)` ist derzeit deaktiviert |
+| Deutschland (DB, IC, ICE, Regionalzüge) | `MOTIS Transitous (compat)` |
 | Berlin & Brandenburg (BVG, S-Bahn) | `HAFAS – VBB` |
 | Österreich (ÖBB) | `HAFAS – ÖBB` |
 | Norddeutschland (VBN, Bremen/Niedersachsen) | `HAFAS – VBN` |
@@ -20,11 +20,11 @@ Weitere Details: [Transportdienste](Dienste)
 
 ---
 
-### Warum kann ich „Vendo - Deutsche Bahn" nicht auswählen?
+### „Vendo - Deutsche Bahn" gibt es nicht mehr — was tun?
 
-Die Option ist seit Adapter-Version 0.10.0 bewusst deaktiviert: Der db-vendo-Endpoint der Deutschen Bahn antwortet auf die Anfragen des Adapters mit `OPS_BLOCKED` — eine serverseitige Sperre, gegen die der Adapter nichts ausrichten kann. Statt Abfragen ins Leere laufen zu lassen, ist das Profil im Dropdown ausgegraut.
+Der Client wurde mit Adapter-Version 1.4.0 entfernt. Der db-vendo-Endpoint der Deutschen Bahn antwortete auf die Anfragen des Adapters seit Monaten mit `OPS_BLOCKED` — eine serverseitige Sperre, gegen die der Adapter nichts ausrichten kann. Die Option war deshalb schon seit 0.10.0 ausgegraut; mit 1.4.0 ist der Code dafür aus dem Adapter verschwunden.
 
-Wer bisher `vendo:db` genutzt hat, stellt die Instanz auf ein anderes Profil um — deutschlandweit auf `motis:compat` (Transitous), regional auf das passende HAFAS-Profil. Sobald die Sperre aufgehoben ist, wird die Option wieder freigeschaltet; der Code dafür bleibt im Adapter erhalten.
+Eine Instanz, die noch auf `vendo:db` steht, startet nach dem Update nicht mehr, sondern schreibt eine entsprechende Meldung ins Log. In den Instanz-Einstellungen wird der alte Wert als „nicht mehr verfügbar" angezeigt: dort einfach einen anderen Dienst wählen — deutschlandweit `motis:compat` (Transitous), regional das passende HAFAS-, EFA- oder TRIAS-Profil — und speichern. Beachte, dass ein anderer Dienst eine andere Datenquelle ist: Haltestellen-IDs und Produktnamen können abweichen, siehe [Transportdienste](Dienste).
 
 ---
 

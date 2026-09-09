@@ -8,7 +8,7 @@ The **public-transport** adapter enables seamless integration of real-time publi
 
 ## Features
 
-- **Multiple transport services** — Support for HAFAS (VBB, ÖBB, VBN, RMV, VMT) and MOTIS (Transitous); DB Vendo is currently disabled (see [Transport Services](en-Services))
+- **Multiple transport services** — Support for HAFAS (VBB, ÖBB, VBN, RMV, VMT), MOTIS (Transitous), EFA (VRR) and TRIAS (MobiData BW) — see [Transport Services](en-Services)
 - **Unlimited stops** — Each configured stop is queried independently
 - **Real-time departures** — Live departure times including delay information
 - **Journey queries** — Multi-leg connections between origin and destination
@@ -29,7 +29,7 @@ The **public-transport** adapter enables seamless integration of real-time publi
 | [Departures](en-Departures) | Configure stops and query departures |
 | [Journeys](en-Journeys) | Configure connections between two stations |
 | [Datapoints](en-Datapoints) | Full reference of all ioBroker datapoints |
-| [Transport Services](en-Services) | HAFAS, Vendo and MOTIS compared |
+| [Transport Services](en-Services) | HAFAS, MOTIS, EFA and TRIAS compared |
 | [NSPanel Integration](en-NSPanel) | Show timetable information on NSPanel |
 | [Widgets](en-Widgets) | Vis/VIS2 widgets for visualization |
 | [FAQ](en-FAQ) | Frequently asked questions and troubleshooting |

@@ -8,7 +8,7 @@ Der **public-transport** Adapter ermöglicht die Integration von Echtzeit-Fahrpl
 
 ## Funktionen
 
-- **Mehrere Transportdienste** — Unterstützung für HAFAS (VBB, ÖBB, VBN, RMV, VMT) und MOTIS (Transitous); DB Vendo ist derzeit deaktiviert (siehe [Transportdienste](Dienste))
+- **Mehrere Transportdienste** — Unterstützung für HAFAS (VBB, ÖBB, VBN, RMV, VMT), MOTIS (Transitous), EFA (VRR) und TRIAS (MobiData BW) — siehe [Transportdienste](Dienste)
 - **Beliebig viele Haltestellen** — Jede konfigurierbare Haltestelle wird unabhängig abgefragt
 - **Echtzeit-Abfahrten** — Live-Abfahrtszeiten inkl. Verspätungsinformation
 - **Verbindungsabfragen** — Mehrteilige Verbindungen zwischen Start- und Zielstation
@@ -29,7 +29,7 @@ Der **public-transport** Adapter ermöglicht die Integration von Echtzeit-Fahrpl
 | [Abfahrten](Abfahrten) | Haltestellen konfigurieren und Abfahrten abfragen |
 | [Verbindungen](Verbindungen) | Verbindungen zwischen zwei Stationen konfigurieren |
 | [Datenpunkte](Datenpunkte) | Vollständige Übersicht aller ioBroker-Datenpunkte |
-| [Transportdienste](Dienste) | HAFAS, Vendo und MOTIS im Vergleich |
+| [Transportdienste](Dienste) | HAFAS, MOTIS, EFA und TRIAS im Vergleich |
 | [NSPanel-Integration](NSPanel) | Fahrplaninformationen auf dem NSPanel anzeigen |
 | [Widgets](Widgets) | Vis/VIS2-Widgets für die Visualisierung |
 | [FAQ](FAQ) | Häufige Fragen und Fehlerbehebung |

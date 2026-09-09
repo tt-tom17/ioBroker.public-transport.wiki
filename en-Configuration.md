@@ -24,12 +24,11 @@ The **"Configuration"** tab is divided into two sections: **Client Configuration
 | HAFAS - VBN (Bremen/Lower Saxony) | `hafas:vbn` | HAFAS | vbn |
 | HAFAS - RMV (Rhine-Main/Mainz) | `hafas:rmv` | HAFAS | rmv |
 | HAFAS - VMT (Thuringia) | `hafas:vmt` | HAFAS | vmt |
-| Vendo - Deutsche Bahn *(disabled, not selectable)* | `vendo:db` | Vendo | db |
 | MOTIS - Transitous (DE & Europe) | `motis:compat` | MOTIS | compat |
 | EFA - VRR (Rhine-Ruhr) | `efa:vrr` | EFA | vrr |
 | TRIAS - MobiData BW (Baden-Württemberg) | `trias:bw` | TRIAS | bw |
 
-> **Note:** The "Vendo - Deutsche Bahn" option has been greyed out in the dropdown since version 0.10.0, because Deutsche Bahn's db-vendo endpoint returns `OPS_BLOCKED` (server-side block). Existing instances still configured for `vendo:db` no longer receive data and must be switched to another profile — see [Transport Services](en-Services).
+> **Note:** The "Vendo - Deutsche Bahn" option no longer exists as of version 1.4.0 — Deutsche Bahn's db-vendo endpoint is blocked server-side (`OPS_BLOCKED`). An instance still set to `vendo:db` does not start; instead it logs a message asking you to select another service, and the old value is shown here as "no longer available" — see [Transport Services](en-Services).
 
 > Which transport modes are available per profile is described on the [Transport Services](en-Services) page.
 

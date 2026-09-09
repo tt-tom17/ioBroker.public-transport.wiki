@@ -13,7 +13,6 @@ The adapter supports five different transport service backends, selected via the
 | HAFAS – VBN | `hafas:vbn` | `hafas-client` | Bremen/Lower Saxony |
 | HAFAS – RMV | `hafas:rmv` | `hafas-client` | Rhine-Main/Mainz |
 | HAFAS – VMT | `hafas:vmt` | `hafas-client` | Thuringia |
-| Deutsche Bahn (Vendo) — **currently disabled** | `vendo:db` | `db-vendo-client` | Germany |
 | MOTIS/Transitous | `motis:compat` | `@motis-project/motis-fptf-client` | Germany & Europe |
 | EFA – VRR | `efa:vrr` | — (built-in client) | Rhine-Ruhr |
 | TRIAS – MobiData BW | `trias:bw` | — (built-in client) | Baden-Württemberg |
@@ -72,21 +71,9 @@ The `clientName` can optionally be configured in [Settings](en-Configuration#set
 
 ---
 
-## Deutsche Bahn – Vendo (`vendo:db`) — currently disabled
+## Deutsche Bahn – Vendo (`vendo:db`) — removed in 1.4.0
 
-> **This profile has been disabled since adapter version 0.10.0 and cannot be selected in the profile dropdown.** Deutsche Bahn's db-vendo endpoint answers the adapter's requests with `OPS_BLOCKED` (server-side block), so no data arrives any more. The implementation stays in the adapter; the profile will be re-enabled once the API is usable again. Until then, `motis:compat` (Transitous) is the alternative for Germany-wide queries.
-
-For Deutsche Bahn long-distance services, the adapter uses the [`db-vendo-client`](https://github.com/public-transport/db-vendo-client) package. This communicates with the DB Vendo system (official DB API) and covers the entire Deutsche Bahn network.
-
-**Profile:** `db` (from `db-vendo-client/p/db`)
-
-**Available products:** nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram, taxi
-
-> **Note:** The `vendo:db` profile is specifically optimised for the DB network and used to provide more detailed platform information than HAFAS — but it cannot be used while the block is in place.
-
-### Throttling
-
-This client is also initialised with throttling enabled.
+> **The "Vendo - Deutsche Bahn" client has been removed in adapter version 1.4.0.** Deutsche Bahn's db-vendo endpoint had been answering the adapter's requests with `OPS_BLOCKED` (server-side block) for months, which is why the option had already been disabled since 0.10.0. An instance still set to `vendo:db` no longer starts; instead it logs a message asking you to select another service — `motis:compat` (Transitous) for Germany-wide coverage, or the matching HAFAS, EFA or TRIAS profile for regional coverage. In the instance settings the old value is shown as "no longer available" until another service is selected. See also the [FAQ](en-FAQ).
 
 ---
 
@@ -100,13 +87,13 @@ This client is also initialised with throttling enabled (`withThrottling`) to li
 
 **Available products:** nationalExpress, national, regionalExpress, regional, suburban, bus, ferry, subway, tram
 
-> **Note:** Transitous is a community service. Availability and data quality may vary by region. Within the covered transport associations and in Austria, the dedicated HAFAS profiles generally provide more reliable results. Since `vendo:db` is currently disabled, `motis:compat` is the only Germany-wide option.
+> **Note:** Transitous is a community service. Availability and data quality may vary by region. Within the covered transport associations and in Austria, the dedicated HAFAS profiles generally provide more reliable results. `motis:compat` is the only Germany-wide option.
 
 ---
 
 ## EFA – VRR (`efa:vrr`)
 
-EFA (*Elektronische Fahrplanauskunft*) is the journey planning system by Mentz, used by many German transport associations. Unlike HAFAS, Vendo and MOTIS there is no ready-made npm package in the hafas-client format — the adapter talks to the interface directly and converts the responses internally into the same format as the other services.
+EFA (*Elektronische Fahrplanauskunft*) is the journey planning system by Mentz, used by many German transport associations. Unlike HAFAS and MOTIS there is no ready-made npm package in the hafas-client format — the adapter talks to the interface directly and converts the responses internally into the same format as the other services.
 
 **Network:** Verkehrsverbund Rhein-Ruhr (VRR) — one of Germany's largest transport associations, covering the Ruhr area, Düsseldorf and the Lower Rhine.
 
@@ -175,7 +162,7 @@ The adapter does not hold any timetable data of its own — it queries the inter
 | Bremen and Lower Saxony | `hafas:vbn` |
 | Rhine-Main region (Frankfurt, Wiesbaden, Mainz) | `hafas:rmv` |
 | Thuringia | `hafas:vmt` |
-| Germany-wide long-distance (ICE/IC/RE/RB) | `motis:compat` — `vendo:db` is currently disabled |
+| Germany-wide long-distance (ICE/IC/RE/RB) | `motis:compat` |
 | Rhine-Ruhr (Ruhr area, Düsseldorf, Lower Rhine) | `efa:vrr` |
 | Baden-Württemberg (Stuttgart, Karlsruhe, Freiburg …) | `trias:bw` — access key required |
 | Germany & Europe / other countries | `motis:compat` |

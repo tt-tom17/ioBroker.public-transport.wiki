@@ -25,12 +25,11 @@ Der Tab **„Konfiguration"** ist in zwei Abschnitte unterteilt: **Client Konfig
 | HAFAS - VBN (Bremen/Niedersachsen) | `hafas:vbn` | HAFAS | vbn |
 | HAFAS - RMV (Rhein-Main/Mainz) | `hafas:rmv` | HAFAS | rmv |
 | HAFAS - VMT (Thüringen) | `hafas:vmt` | HAFAS | vmt |
-| Vendo - Deutsche Bahn *(deaktiviert, nicht auswählbar)* | `vendo:db` | Vendo | db |
 | MOTIS - Transitous (DE & Europa) | `motis:compat` | MOTIS | compat |
 | EFA - VRR (Rhein-Ruhr) | `efa:vrr` | EFA | vrr |
 | TRIAS - MobiData BW (Baden-Württemberg) | `trias:bw` | TRIAS | bw |
 
-> **Hinweis:** Die Option „Vendo - Deutsche Bahn" ist seit Version 0.10.0 im Dropdown ausgegraut, da der db-vendo-Endpoint der Deutschen Bahn mit `OPS_BLOCKED` antwortet (serverseitige Sperre). Bestehende Instanzen, die noch auf `vendo:db` stehen, erhalten keine Daten mehr und müssen auf ein anderes Profil umgestellt werden — siehe [Transportdienste](Dienste).
+> **Hinweis:** Die Option „Vendo - Deutsche Bahn" gibt es seit Version 1.4.0 nicht mehr — der db-vendo-Endpoint der Deutschen Bahn ist serverseitig gesperrt (`OPS_BLOCKED`). Eine Instanz, die noch auf `vendo:db` steht, startet nicht, sondern meldet im Log, dass ein anderer Dienst gewählt werden muss; der alte Wert wird hier als „nicht mehr verfügbar" angezeigt — siehe [Transportdienste](Dienste).
 
 > Welche Verkehrsmittel je Profil verfügbar sind, ist in der Seite [Transportdienste](Dienste) beschrieben.
 
