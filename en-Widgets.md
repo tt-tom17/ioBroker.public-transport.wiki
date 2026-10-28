@@ -143,7 +143,7 @@ The colours inside the journey detail popup (legs, walking sections, remarks) ar
 | Column | Content |
 |--------|---------|
 | Departure | Departure time at the origin stop (real-time) |
-| Line | Line name of the first leg (column heading: `Line`) |
+| Line | Line name of the first leg |
 | Delay (Dep) | Departure delay in minutes |
 | Platform (Dep) | Departure platform; highlighted when changed |
 | Arrival | Arrival time at the destination stop (real-time) |
@@ -475,7 +475,7 @@ On load each widget writes its own version to the console, for example:
 
 ```
 Version public-transportDepTt: 0.0.10
-Version public-transportConnections: 0.0.13
+Version public-transportConnections: 0.0.14
 ```
 
 Those lines always appear and are independent of the adapter version. Please include them when reporting a problem — they show which build of the widget is actually running in the browser. That is not a given: VIS can hold on to widget files quite stubbornly, so an old version may still be served after an adapter update. If the version does not match what you expect, force a reload with **Ctrl+F5** (macOS: ⇧⌘R).

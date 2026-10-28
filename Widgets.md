@@ -143,7 +143,7 @@ Die Farben im Verbindungsdetail-Popup (Teilstrecken, Fußwege, Hinweise) stellst
 | Spalte | Inhalt |
 |--------|--------|
 | Abfahrt | Abfahrtszeit am Startbahnhof (Echtzeit) |
-| Linie | Linienname der ersten Teilstrecke (Spaltenkopf: `Line`) |
+| Linie | Linienname der ersten Teilstrecke |
 | Verspätung (Ab) | Verspätung Abfahrt in Minuten |
 | Gleis Ab | Abfahrtsgleis; bei Gleisänderung hervorgehoben |
 | Ankunft | Ankunftszeit am Zielbahnhof (Echtzeit) |
@@ -477,7 +477,7 @@ Gleich beim Laden schreibt jedes Widget seine eigene Version in die Konsole, etw
 
 ```
 Version public-transportDepTt: 0.0.10
-Version public-transportConnections: 0.0.13
+Version public-transportConnections: 0.0.14
 ```
 
 Diese Zeilen erscheinen **immer** und sind unabhängig von der Adapter-Version. Bitte gib sie bei einer Fehlermeldung mit an — daran ist erkennbar, welcher Stand des Widgets tatsächlich im Browser läuft. Das ist nicht selbstverständlich: VIS hält Widget-Dateien mitunter hartnäckig im Cache, sodass nach einem Adapter-Update noch die alte Fassung ausgeliefert wird. Passt die Version nicht zur erwarteten, hilft ein erzwungenes Neuladen mit **Strg+F5** (macOS: ⇧⌘R).
