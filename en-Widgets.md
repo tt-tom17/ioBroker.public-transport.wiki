@@ -38,6 +38,29 @@ The widget displays departures from a stop as a tabular timetable display. The J
 
 <img alt='Abfahrtstafel-Widget-Einstellungen' src='Pictures/widget/widget-deptt-setting.png' width="30%">
 
+### Appearance: Font Size and Colours
+
+> **From adapter version 1.5.0.** Earlier versions did not have these fields — the font size depended solely on the widget width.
+
+The **"Appearance"** attribute group in the VIS editor changes font size and colours without writing any CSS. Every field left empty (or `0` for sizes) keeps the default value.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `fontSizeBase` | Number (0–40) | `0` | Base font size in px; `0` = automatic, derived from the widget width |
+| `headerFontSize` | Number (0–60) | `0` | Headline font size in px; `0` = follows the base font size |
+| `ptBgColor` | Colour | — | Widget background (the area around the table) |
+| `ptListBgColor` | Colour | — | Background of the table area |
+| `ptHeaderColor` | Colour | — | Headline text colour |
+| `ptColHeadColor` | Colour | — | Column header text colour |
+| `ptTimeColor` | Colour | — | Departure time colour |
+| `ptDestColor` | Colour | — | Destination colour |
+| `ptPlatformColor` | Colour | — | Platform colour |
+| `ptOntimeColor` | Colour | — | Colour when on time |
+| `ptDelayedColor` | Colour | — | Colour when delayed |
+
+Everything else — line badges per mode of transport, the remark popup, links, scrollbars — can be set through CSS variables, see [Customising the appearance](#customising-the-appearance).
+
+
 ### Displayed Columns
 
 | Column | Content |
@@ -84,6 +107,30 @@ The widget displays connection options between two stops as a tabular overview. 
 | `showClockConn` | Checkbox | `off` | Show current time in the header |
 
 <img alt='Verbindungstabelle-Widget-Einstellungen' src='Pictures/widget/widget-connections-setting.png' width="30%">
+
+### Appearance: Font Size and Colours
+
+> **From adapter version 1.5.0.** Earlier versions did not have these fields — the font size depended solely on the widget width.
+
+The same **"Appearance"** attribute group as for the departure table, just with its own field names (suffix `Conn`) and two extra colours for the *Line* and *Transfers* columns. Every field left empty (or `0` for sizes) keeps the default value.
+
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `fontSizeBaseConn` | Number (0–40) | `0` | Base font size in px; `0` = automatic, derived from the widget width |
+| `headerFontSizeConn` | Number (0–60) | `0` | Headline font size in px; `0` = follows the base font size |
+| `ptBgColorConn` | Colour | — | Widget background (the area around the table) |
+| `ptListBgColorConn` | Colour | — | Background of the table area |
+| `ptHeaderColorConn` | Colour | — | Headline text colour |
+| `ptColHeadColorConn` | Colour | — | Column header text colour |
+| `ptTimeColorConn` | Colour | — | Colour of the departure and arrival times |
+| `ptLineColorConn` | Colour | — | Colour of the line column |
+| `ptTransfersColorConn` | Colour | — | Colour of the transfers column |
+| `ptPlatformColorConn` | Colour | — | Colour of the platform columns |
+| `ptOntimeColorConn` | Colour | — | Colour when on time |
+| `ptDelayedColorConn` | Colour | — | Colour when delayed |
+
+The colours inside the journey detail popup (legs, walking sections, remarks) are set through CSS variables, see [Customising the appearance](#customising-the-appearance).
+
 
 ### Displayed Columns
 
@@ -148,6 +195,195 @@ Example: `public-transport.0.Journeys.home_work.json`
 
 ---
 
+## Customising the Appearance
+
+> **From adapter version 1.5.0.** Earlier versions had all colours and most font sizes hard-coded in the stylesheet.
+
+Both widgets take **all** font sizes and colours from CSS variables. The defaults live in `widgets/public-transport/css/style-vars.css` inside the adapter directory; every rule also names the previous fixed value as a fallback, so nothing can disappear.
+
+### Font Size: Automatic or Fixed
+
+Without any setting the font scales **with the widget width**: the departure table uses 2 %, the journey table 1.75 % of the width — capped at **10 to 14 px**. Making the widget wider therefore makes the table bigger, up to that cap.
+
+If that is not enough, enter a value in px in the **Font size** field. This turns the automatic scaling off for that widget and the value is used as it is. All other sizes are given in `em` and scale along: headline, column header, time, platform, line badge and the texts in the popup.
+
+> **The font setting in the CSS group of the VIS editor has no effect.** It is applied to the outer widget frame, while the table takes its size from `--pt-base-size` on the inner container. Use the "Font size" field of the "Appearance" group, or the variable.
+
+### Three Ways to Change a Value
+
+| Scope | How |
+|---|---|
+| a single widget, without CSS | the **"Appearance"** attribute group in the editor (see the widgets above) |
+| all public-transport widgets in the project | set the variables in the project CSS or in `vis-user.css` |
+| a single widget, including values without an editor field | set the variables through the widget ID |
+
+Project-wide, affects both widgets:
+
+```css
+.pub-trans-deptt-container,
+.pub-trans-conn-container {
+    --pt-base-size: 20px;
+    --pt-time-color: #00ccff;
+}
+```
+
+One particular widget only — the `wid` is shown in the widget list of the VIS editor:
+
+```css
+#w00042 .pub-trans-deptt-container {
+    --pt-header-size: 1.8em;
+    --pt-row-alt-bg: #101010;
+    --pt-badge-bus-bg: #005a9e;
+}
+```
+
+**You do not need `!important` for this.** You only override the value of a variable, not the rule itself. The fields of the "Appearance" group set their variables directly on the widget and therefore win over the project CSS; leave a field empty and the CSS applies again.
+
+### All Variables
+
+Sizes in `em` refer to `--pt-base-size` and scale with it. Variables that only concern one widget are marked as such in the default values (line and transfers: journey table only, destination: departure table only).
+
+**Basics**
+
+| Variable | Default |
+|---|---|
+| `--pt-font-family` | `'Courier New', 'Lucida Console', monospace` |
+| `--pt-base-size` | `14px` |
+| `--pt-bg` | `#1a1a1a` |
+| `--pt-border-color` | `#333` |
+| `--pt-list-bg` | `#000000` |
+
+**Headline and clock**
+
+| Variable | Default |
+|---|---|
+| `--pt-header-bg` | `linear-gradient(180deg, #2c5aa0 0%, #1e3a6e 100%)` |
+| `--pt-header-color` | `#ffffff` |
+| `--pt-header-size` | `1.3em` |
+| `--pt-header-accent` | `#ffcc00` |
+| `--pt-clock-color` | `#00ff00` |
+| `--pt-clock-size` | `1.15em` |
+
+**Column header**
+
+| Variable | Default |
+|---|---|
+| `--pt-colhead-bg` | `#2c2c2c` |
+| `--pt-colhead-color` | `#ffcc00` |
+| `--pt-colhead-size` | `0.93em` |
+| `--pt-colhead-border-color` | `#444` |
+
+**Table rows**
+
+| Variable | Default |
+|---|---|
+| `--pt-row-color` | `#ffcc00` |
+| `--pt-row-size` | `1em` |
+| `--pt-row-hover-bg` | `#1a1a1a` |
+| `--pt-row-alt-bg` | `#0a0a0a` |
+| `--pt-row-border-color` | `#333` |
+
+**Columns**
+
+| Variable | Default |
+|---|---|
+| `--pt-time-color` | `#00ff00` |
+| `--pt-time-size` | `1.15em` |
+| `--pt-line-color` | `#00ff00` |
+| `--pt-line-size` | `1.15em` |
+| `--pt-dest-color` | `#ffffff` |
+| `--pt-dest-size` | `1em` |
+| `--pt-delay-ontime-color` | `#00ff00` |
+| `--pt-delay-delayed-color` | `#ff0000` |
+| `--pt-delay-cancelled-color` | `#ff0000` |
+| `--pt-platform-color` | `#ffcc00` |
+| `--pt-platform-size` | `1em` |
+| `--pt-platform-changed-color` | `#ff0000` |
+| `--pt-transfers-color` | `#ffffff` |
+| `--pt-transfers-size` | `1em` |
+
+**Line badge per mode of transport**
+
+| Variable | Default |
+|---|---|
+| `--pt-badge-size` | `0.85em` |
+| `--pt-leg-badge-size` | `1em` |
+| `--pt-badge-bg` | `#ffcc00` |
+| `--pt-badge-fg` | `#000000` |
+| `--pt-badge-bus-bg` | `#9d1b4c` |
+| `--pt-badge-bus-fg` | `#ffffff` |
+| `--pt-badge-tram-bg` | `#d4000b` |
+| `--pt-badge-tram-fg` | `#ffffff` |
+| `--pt-badge-subway-bg` | `#0066b3` |
+| `--pt-badge-subway-fg` | `#ffffff` |
+| `--pt-badge-train-bg` | `#ffffff` |
+| `--pt-badge-train-fg` | `#d4000b` |
+| `--pt-badge-train-border-color` | `#d4000b` |
+| `--pt-badge-sbahn-bg` | `#006e34` |
+| `--pt-badge-sbahn-fg` | `#ffffff` |
+| `--pt-badge-walk-bg` | `#888888` |
+| `--pt-badge-walk-fg` | `#ffffff` |
+
+**Popup**
+
+| Variable | Default |
+|---|---|
+| `--pt-overlay-bg` | `rgba(0, 0, 0, 0.8)` |
+| `--pt-modal-bg` | `#1a1a1a` |
+| `--pt-modal-header-size` | `1.3em` |
+| `--pt-modal-close-size` | `2em` |
+
+**Remarks**
+
+| Variable | Default |
+|---|---|
+| `--pt-remark-color` | `#dddddd` |
+| `--pt-remark-size` | `0.93em` |
+| `--pt-warning-bg` | `rgba(204, 0, 0, 0.2)` |
+| `--pt-warning-accent` | `#cc0000` |
+| `--pt-hint-bg` | `rgba(255, 204, 0, 0.1)` |
+| `--pt-hint-accent` | `#ffcc00` |
+| `--pt-status-bg` | `rgba(0, 102, 179, 0.15)` |
+| `--pt-status-accent` | `#0066b3` |
+| `--pt-icon-warning-bg` | `#cc0000` |
+| `--pt-icon-warning-fg` | `#ffffff` |
+| `--pt-icon-hint-bg` | `#ffcc00` |
+| `--pt-icon-hint-fg` | `#000000` |
+| `--pt-icon-status-bg` | `#0066b3` |
+| `--pt-icon-status-fg` | `#ffffff` |
+
+**Legs in the connection popup**
+
+| Variable | Default |
+|---|---|
+| `--pt-leg-bg` | `#0a0a0a` |
+| `--pt-leg-border-color` | `#333` |
+| `--pt-leg-direction-color` | `#ffcc00` |
+| `--pt-leg-direction-size` | `1.15em` |
+| `--pt-leg-detail-color` | `#ffffff` |
+| `--pt-leg-detail-size` | `1em` |
+| `--pt-leg-label-color` | `#ffcc00` |
+| `--pt-leg-walking-bg` | `#151515` |
+| `--pt-walking-color` | `#888888` |
+
+**Miscellaneous**
+
+| Variable | Default |
+|---|---|
+| `--pt-nodata-color` | `#888` |
+| `--pt-nodata-size` | `1.15em` |
+| `--pt-loading-color` | `#ffcc00` |
+| `--pt-loading-size` | `1em` |
+| `--pt-scrollbar-track` | `#1a1a1a` |
+| `--pt-scrollbar-thumb` | `#444` |
+| `--pt-scrollbar-thumb-hover` | `#a2a2a2` |
+| `--pt-link-color` | `#00ccff` |
+| `--pt-link-hover-color` | `#ffcc00` |
+| `--pt-link-visited-color` | `#0099cc` |
+
+
+---
+
 ## Enabling Diagnostic Output
 
 Both widgets can log in detail what they are doing — in particular **why a departure is shown or hidden**. This output is **off by default** so that the browser console stays quiet during normal operation: the table is rebuilt on every update, which would otherwise mean dozens of lines continuously.
@@ -171,8 +407,8 @@ Both widgets can log in detail what they are doing — in particular **why a dep
 On load each widget writes its own version to the console, for example:
 
 ```
-Version public-transportDepTt: 0.0.7
-Version public-transportConnections: 0.0.10
+Version public-transportDepTt: 0.0.8
+Version public-transportConnections: 0.0.11
 ```
 
 Those lines always appear and are independent of the adapter version. Please include them when reporting a problem — they show which build of the widget is actually running in the browser. That is not a given: VIS can hold on to widget files quite stubbornly, so an old version may still be served after an adapter update. If the version does not match what you expect, force a reload with **Ctrl+F5** (macOS: ⇧⌘R).

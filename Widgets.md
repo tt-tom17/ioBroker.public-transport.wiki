@@ -38,6 +38,29 @@ Das Widget zeigt Abfahrten einer Station als tabellarische Fahrplananzeige. Als 
 
 <img alt='Abfahrtstafel-Widget-Einstellungen' src='Pictures/widget/widget-deptt-setting.png' width="30%">
 
+### Darstellung: Schriftgröße und Farben
+
+> **Ab Adapter-Version 1.5.0.** In älteren Versionen gab es diese Felder nicht — die Schriftgröße richtete sich allein nach der Widget-Breite.
+
+Die Attributgruppe **„Darstellung"** im VIS-Editor ändert Schriftgröße und Farben, ohne dass du CSS schreiben musst. Jedes Feld, das leer bleibt (bei Größen: `0`), behält den Standardwert.
+
+| Parameter | Typ | Standard | Beschreibung |
+|-----------|-----|----------|--------------|
+| `fontSizeBase` | Zahl (0–40) | `0` | Grundschriftgröße in px; `0` = automatisch nach Widget-Breite |
+| `headerFontSize` | Zahl (0–60) | `0` | Schriftgröße der Überschrift in px; `0` = folgt der Grundschrift |
+| `ptBgColor` | Farbe | — | Hintergrund des Widgets (Fläche um die Tabelle) |
+| `ptListBgColor` | Farbe | — | Hintergrund der Tabellenfläche |
+| `ptHeaderColor` | Farbe | — | Textfarbe der Überschrift |
+| `ptColHeadColor` | Farbe | — | Textfarbe des Spaltenkopfs |
+| `ptTimeColor` | Farbe | — | Textfarbe der Abfahrtszeit |
+| `ptDestColor` | Farbe | — | Textfarbe des Fahrtziels |
+| `ptPlatformColor` | Farbe | — | Textfarbe des Gleises |
+| `ptOntimeColor` | Farbe | — | Textfarbe bei Pünktlichkeit |
+| `ptDelayedColor` | Farbe | — | Textfarbe bei Verspätung |
+
+Alles Weitere — Linien-Symbole je Verkehrsmittel, Hinweis-Popup, Links, Scrollbalken — lässt sich über CSS-Variablen einstellen, siehe [Aussehen anpassen](#aussehen-anpassen).
+
+
 ### Angezeigte Spalten
 
 | Spalte | Inhalt |
@@ -84,6 +107,30 @@ Das Widget zeigt Verbindungsoptionen zwischen zwei Stationen als tabellarische �
 | `showClockConn` | Checkbox | `aus` | Aktuelle Uhrzeit im Header anzeigen |
 
 <img alt='Verbindungstabelle-Widget-Einstellungen' src='Pictures/widget/widget-connections-setting.png' width="30%">
+
+### Darstellung: Schriftgröße und Farben
+
+> **Ab Adapter-Version 1.5.0.** In älteren Versionen gab es diese Felder nicht — die Schriftgröße richtete sich allein nach der Widget-Breite.
+
+Dieselbe Attributgruppe **„Darstellung"** wie bei der Abfahrtstafel, nur mit eigenen Feldnamen (Endung `Conn`) und zwei zusätzlichen Farben für die Spalten *Linie* und *Umstiege*. Jedes Feld, das leer bleibt (bei Größen: `0`), behält den Standardwert.
+
+| Parameter | Typ | Standard | Beschreibung |
+|-----------|-----|----------|--------------|
+| `fontSizeBaseConn` | Zahl (0–40) | `0` | Grundschriftgröße in px; `0` = automatisch nach Widget-Breite |
+| `headerFontSizeConn` | Zahl (0–60) | `0` | Schriftgröße der Überschrift in px; `0` = folgt der Grundschrift |
+| `ptBgColorConn` | Farbe | — | Hintergrund des Widgets (Fläche um die Tabelle) |
+| `ptListBgColorConn` | Farbe | — | Hintergrund der Tabellenfläche |
+| `ptHeaderColorConn` | Farbe | — | Textfarbe der Überschrift |
+| `ptColHeadColorConn` | Farbe | — | Textfarbe des Spaltenkopfs |
+| `ptTimeColorConn` | Farbe | — | Textfarbe der Abfahrts- und Ankunftszeit |
+| `ptLineColorConn` | Farbe | — | Textfarbe der Linienspalte |
+| `ptTransfersColorConn` | Farbe | — | Textfarbe der Umstiegsspalte |
+| `ptPlatformColorConn` | Farbe | — | Textfarbe der Gleisspalten |
+| `ptOntimeColorConn` | Farbe | — | Textfarbe bei Pünktlichkeit |
+| `ptDelayedColorConn` | Farbe | — | Textfarbe bei Verspätung |
+
+Die Farben im Verbindungsdetail-Popup (Teilstrecken, Fußwege, Hinweise) stellst du über CSS-Variablen ein, siehe [Aussehen anpassen](#aussehen-anpassen).
+
 
 ### Angezeigte Spalten
 
@@ -148,6 +195,195 @@ Beispiel: `public-transport.0.Journeys.home_work.json`
 
 ---
 
+## Aussehen anpassen
+
+> **Ab Adapter-Version 1.5.0.** Ältere Fassungen hatten alle Farben und die meisten Schriftgrößen fest im Stylesheet.
+
+Beide Widgets holen **alle** Schriftgrößen und Farben aus CSS-Variablen. Die Standardwerte stehen in `widgets/public-transport/css/style-vars.css` im Adapterverzeichnis; jede Regel nennt zusätzlich den bisherigen Festwert als Rückfallwert, es kann also nichts „verschwinden".
+
+### Schriftgröße: Automatik oder fester Wert
+
+Ohne eigene Angabe skaliert die Schrift **mit der Widget-Breite**: die Abfahrtstafel nimmt 2 %, die Verbindungstabelle 1,75 % der Breite — begrenzt auf **10 bis 14 px**. Das Widget breiter zu ziehen macht die Tabelle also größer, bis der obere Anschlag erreicht ist.
+
+Reicht das nicht, trage im Feld **Schriftgröße** einen Wert in px ein. Damit ist die Automatik für dieses Widget abgeschaltet und der Wert gilt unverändert. Alle übrigen Größen sind in `em` angegeben und wachsen mit: Überschrift, Spaltenkopf, Zeit, Gleis, Linien-Symbol und die Texte im Popup.
+
+> **Die Schrifteinstellung in der CSS-Gruppe des VIS-Editors wirkt nicht.** Sie landet am äußeren Rahmen des Widgets, während die Tabelle ihre Größe aus `--pt-base-size` am inneren Container bezieht. Nimm das Feld „Schriftgröße" aus der Gruppe „Darstellung" oder die Variable.
+
+### Drei Wege, Werte zu ändern
+
+| Reichweite | Weg |
+|---|---|
+| ein einzelnes Widget, ohne CSS | Attributgruppe **„Darstellung"** im Editor (siehe bei den Widgets oben) |
+| alle public-transport-Widgets im Projekt | Variablen im Projekt-CSS bzw. in `vis-user.css` setzen |
+| ein einzelnes Widget, auch für Werte ohne Editor-Feld | Variablen über die Widget-ID setzen |
+
+Projektweit, wirkt auf beide Widgets:
+
+```css
+.pub-trans-deptt-container,
+.pub-trans-conn-container {
+    --pt-base-size: 20px;
+    --pt-time-color: #00ccff;
+}
+```
+
+Nur ein bestimmtes Widget — die `wid` steht im VIS-Editor in der Widget-Liste:
+
+```css
+#w00042 .pub-trans-deptt-container {
+    --pt-header-size: 1.8em;
+    --pt-row-alt-bg: #101010;
+    --pt-badge-bus-bg: #005a9e;
+}
+```
+
+**`!important` brauchst du dafür nicht.** Du überschreibst nur den Wert der Variablen, nicht die Regel selbst. Die Felder der Gruppe „Darstellung" setzen ihre Variablen direkt am Widget und haben deshalb Vorrang vor dem Projekt-CSS; lässt du ein Feld leer, greift wieder das CSS.
+
+### Alle Variablen
+
+Größen in `em` beziehen sich auf `--pt-base-size` und skalieren damit mit. Variablen, die nur ein Widget betrifft, sind in der Beschreibungsspalte der Standardwerte vermerkt (Linie und Umstiege nur Verbindungstabelle, Ziel nur Abfahrtstafel).
+
+**Grundgerüst**
+
+| Variable | Standardwert |
+|---|---|
+| `--pt-font-family` | `'Courier New', 'Lucida Console', monospace` |
+| `--pt-base-size` | `14px` |
+| `--pt-bg` | `#1a1a1a` |
+| `--pt-border-color` | `#333` |
+| `--pt-list-bg` | `#000000` |
+
+**Kopfzeile und Uhr**
+
+| Variable | Standardwert |
+|---|---|
+| `--pt-header-bg` | `linear-gradient(180deg, #2c5aa0 0%, #1e3a6e 100%)` |
+| `--pt-header-color` | `#ffffff` |
+| `--pt-header-size` | `1.3em` |
+| `--pt-header-accent` | `#ffcc00` |
+| `--pt-clock-color` | `#00ff00` |
+| `--pt-clock-size` | `1.15em` |
+
+**Spaltenkopf**
+
+| Variable | Standardwert |
+|---|---|
+| `--pt-colhead-bg` | `#2c2c2c` |
+| `--pt-colhead-color` | `#ffcc00` |
+| `--pt-colhead-size` | `0.93em` |
+| `--pt-colhead-border-color` | `#444` |
+
+**Datenzeilen**
+
+| Variable | Standardwert |
+|---|---|
+| `--pt-row-color` | `#ffcc00` |
+| `--pt-row-size` | `1em` |
+| `--pt-row-hover-bg` | `#1a1a1a` |
+| `--pt-row-alt-bg` | `#0a0a0a` |
+| `--pt-row-border-color` | `#333` |
+
+**Spalten**
+
+| Variable | Standardwert |
+|---|---|
+| `--pt-time-color` | `#00ff00` |
+| `--pt-time-size` | `1.15em` |
+| `--pt-line-color` | `#00ff00` |
+| `--pt-line-size` | `1.15em` |
+| `--pt-dest-color` | `#ffffff` |
+| `--pt-dest-size` | `1em` |
+| `--pt-delay-ontime-color` | `#00ff00` |
+| `--pt-delay-delayed-color` | `#ff0000` |
+| `--pt-delay-cancelled-color` | `#ff0000` |
+| `--pt-platform-color` | `#ffcc00` |
+| `--pt-platform-size` | `1em` |
+| `--pt-platform-changed-color` | `#ff0000` |
+| `--pt-transfers-color` | `#ffffff` |
+| `--pt-transfers-size` | `1em` |
+
+**Linien-Symbol je Verkehrsmittel**
+
+| Variable | Standardwert |
+|---|---|
+| `--pt-badge-size` | `0.85em` |
+| `--pt-leg-badge-size` | `1em` |
+| `--pt-badge-bg` | `#ffcc00` |
+| `--pt-badge-fg` | `#000000` |
+| `--pt-badge-bus-bg` | `#9d1b4c` |
+| `--pt-badge-bus-fg` | `#ffffff` |
+| `--pt-badge-tram-bg` | `#d4000b` |
+| `--pt-badge-tram-fg` | `#ffffff` |
+| `--pt-badge-subway-bg` | `#0066b3` |
+| `--pt-badge-subway-fg` | `#ffffff` |
+| `--pt-badge-train-bg` | `#ffffff` |
+| `--pt-badge-train-fg` | `#d4000b` |
+| `--pt-badge-train-border-color` | `#d4000b` |
+| `--pt-badge-sbahn-bg` | `#006e34` |
+| `--pt-badge-sbahn-fg` | `#ffffff` |
+| `--pt-badge-walk-bg` | `#888888` |
+| `--pt-badge-walk-fg` | `#ffffff` |
+
+**Popup**
+
+| Variable | Standardwert |
+|---|---|
+| `--pt-overlay-bg` | `rgba(0, 0, 0, 0.8)` |
+| `--pt-modal-bg` | `#1a1a1a` |
+| `--pt-modal-header-size` | `1.3em` |
+| `--pt-modal-close-size` | `2em` |
+
+**Hinweise (Remarks)**
+
+| Variable | Standardwert |
+|---|---|
+| `--pt-remark-color` | `#dddddd` |
+| `--pt-remark-size` | `0.93em` |
+| `--pt-warning-bg` | `rgba(204, 0, 0, 0.2)` |
+| `--pt-warning-accent` | `#cc0000` |
+| `--pt-hint-bg` | `rgba(255, 204, 0, 0.1)` |
+| `--pt-hint-accent` | `#ffcc00` |
+| `--pt-status-bg` | `rgba(0, 102, 179, 0.15)` |
+| `--pt-status-accent` | `#0066b3` |
+| `--pt-icon-warning-bg` | `#cc0000` |
+| `--pt-icon-warning-fg` | `#ffffff` |
+| `--pt-icon-hint-bg` | `#ffcc00` |
+| `--pt-icon-hint-fg` | `#000000` |
+| `--pt-icon-status-bg` | `#0066b3` |
+| `--pt-icon-status-fg` | `#ffffff` |
+
+**Teilstrecken im Verbindungs-Popup**
+
+| Variable | Standardwert |
+|---|---|
+| `--pt-leg-bg` | `#0a0a0a` |
+| `--pt-leg-border-color` | `#333` |
+| `--pt-leg-direction-color` | `#ffcc00` |
+| `--pt-leg-direction-size` | `1.15em` |
+| `--pt-leg-detail-color` | `#ffffff` |
+| `--pt-leg-detail-size` | `1em` |
+| `--pt-leg-label-color` | `#ffcc00` |
+| `--pt-leg-walking-bg` | `#151515` |
+| `--pt-walking-color` | `#888888` |
+
+**Sonstiges**
+
+| Variable | Standardwert |
+|---|---|
+| `--pt-nodata-color` | `#888` |
+| `--pt-nodata-size` | `1.15em` |
+| `--pt-loading-color` | `#ffcc00` |
+| `--pt-loading-size` | `1em` |
+| `--pt-scrollbar-track` | `#1a1a1a` |
+| `--pt-scrollbar-thumb` | `#444` |
+| `--pt-scrollbar-thumb-hover` | `#a2a2a2` |
+| `--pt-link-color` | `#00ccff` |
+| `--pt-link-hover-color` | `#ffcc00` |
+| `--pt-link-visited-color` | `#0099cc` |
+
+
+---
+
 ## Diagnose-Ausgaben einschalten
 
 > **Ab Adapter-Version 1.1.0.** In älteren Versionen protokollieren die Widgets ununterbrochen in die Browser-Konsole; einen Schalter dafür gibt es dort nicht.
@@ -173,8 +409,8 @@ Beide Widgets können ausführlich protokollieren, was sie tun — insbesondere,
 Gleich beim Laden schreibt jedes Widget seine eigene Version in die Konsole, etwa:
 
 ```
-Version public-transportDepTt: 0.0.7
-Version public-transportConnections: 0.0.10
+Version public-transportDepTt: 0.0.8
+Version public-transportConnections: 0.0.11
 ```
 
 Diese Zeilen erscheinen **immer** und sind unabhängig von der Adapter-Version. Bitte gib sie bei einer Fehlermeldung mit an — daran ist erkennbar, welcher Stand des Widgets tatsächlich im Browser läuft. Das ist nicht selbstverständlich: VIS hält Widget-Dateien mitunter hartnäckig im Cache, sodass nach einem Adapter-Update noch die alte Fassung ausgeliefert wird. Passt die Version nicht zur erwarteten, hilft ein erzwungenes Neuladen mit **Strg+F5** (macOS: ⇧⌘R).
