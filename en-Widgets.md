@@ -143,6 +143,7 @@ The colours inside the journey detail popup (legs, walking sections, remarks) ar
 | Column | Content |
 |--------|---------|
 | Departure | Departure time at the origin stop (real-time) |
+| Line | Line name of the first leg (column heading: `Line`) |
 | Delay (Dep) | Departure delay in minutes |
 | Platform (Dep) | Departure platform; highlighted when changed |
 | Arrival | Arrival time at the destination stop (real-time) |
@@ -223,16 +224,26 @@ In the journey table departure and arrival share one size, and so do the two pla
 .pub-trans-conn-row > div:nth-child(4) { font-size: 1.3em; }   /* the arrival only */
 ```
 
-> **Column widths do not grow along.** They are fixed in `em` through `grid-template-columns`. If you make a column noticeably bigger, its content wraps — adjust the width in the view CSS as well, for example:
->
-> ```css
-> .pub-trans-deptt-row.remarks,
-> .pub-trans-deptt-column-header.remarks {
->     grid-template-columns: 7em minmax(10em, 1fr) 7em 5.5em 9em;
-> }
-> ```
->
-> Give the row and the column header the same value, otherwise the headings end up offset.
+**Column widths do not grow along.** If you make a column noticeably bigger, its content wraps — so adjust its width as well. Every column has its own variable, and the column header uses the same one as the data rows, so heading and content stay together:
+
+```css
+.pub-trans-deptt-container { --pt-deptt-col-time: 90px; }
+```
+
+The defaults are computed from the base font size, for example `calc(var(--pt-base-size) * 5.5)`. To keep that scaling and only change the factor, write it the same way:
+
+```css
+.pub-trans-deptt-container { --pt-deptt-col-time: calc(var(--pt-base-size) * 7); }
+```
+
+| Widget | Variables (in column order) |
+|---|---|
+| Departure table | `--pt-deptt-col-time`, `--pt-deptt-col-line-min` (minimum width of the flexible column), `--pt-deptt-col-delay`, `--pt-deptt-col-platform`, `--pt-deptt-col-info` |
+| Journeys | `--pt-conn-col-dep-time`, `--pt-conn-col-line`, `--pt-conn-col-dep-delay`, `--pt-conn-col-dep-platform`, `--pt-conn-col-arr-time`, `--pt-conn-col-arr-delay`, `--pt-conn-col-arr-platform`, `--pt-conn-col-transfers`, `--pt-conn-col-info` |
+
+Both tables additionally use `--pt-grid-gap` (space between the columns), `--pt-grid-pad-x` / `--pt-grid-pad-y` (inner spacing of the rows) and `--pt-colhead-pad-y` (height of the column header).
+
+> **Why the grid is computed in px and not in `em`:** `em` always refers to the font size of the element it appears in. The column header is set smaller than the data rows — in `em` its columns would therefore be narrower, and the headings would end up offset from their columns (which is what happened up to **1.4.2**: at a 14 px base font and 700 px width, "Verspätung" stood 23 px beside its column). Since **1.5.0** all grid measures come from `--pt-base-size` and are thus the same absolute value for header and rows.
 
 > **The font setting in the CSS group of the VIS editor has no effect.** It is applied to the outer widget frame, while the table takes its size from `--pt-base-size` on the inner container. Use the "Font size" field of the "Appearance" group, or the variable.
 
@@ -290,6 +301,10 @@ Sizes in `em` refer to `--pt-base-size` and scale with it. Some variables concer
 | `--pt-header-accent` | `#ffcc00` |
 | `--pt-clock-color` | `#00ff00` |
 | `--pt-clock-size` | `1.15em` |
+| `--pt-grid-gap` | `calc(var(--pt-base-size) * 0.7)` |
+| `--pt-grid-pad-x` | `calc(var(--pt-base-size) * 0.7)` |
+| `--pt-grid-pad-y` | `calc(var(--pt-base-size) * 0.7)` |
+| `--pt-colhead-pad-y` | `calc(var(--pt-base-size) * 0.6)` |
 
 **Column header**
 
@@ -409,11 +424,30 @@ Sizes in `em` refer to `--pt-base-size` and scale with it. Some variables concer
 | `--pt-link-hover-color` | `#ffcc00` |
 | `--pt-link-visited-color` | `#0099cc` |
 
-**Different default in the departure table only**
+**Departure table only: column widths and one different default**
 
 | Variable | Default |
 |---|---|
 | `--pt-line-size` | `1em` |
+| `--pt-deptt-col-time` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-deptt-col-line-min` | `calc(var(--pt-base-size) * 10)` |
+| `--pt-deptt-col-delay` | `calc(var(--pt-base-size) * 7)` |
+| `--pt-deptt-col-platform` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-deptt-col-info` | `calc(var(--pt-base-size) * 9)` |
+
+**Journey table only: column widths**
+
+| Variable | Default |
+|---|---|
+| `--pt-conn-col-dep-time` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-line` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-dep-delay` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-dep-platform` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-arr-time` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-arr-delay` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-arr-platform` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-transfers` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-info` | `calc(var(--pt-base-size) * 3.5)` |
 
 ---
 
@@ -440,8 +474,8 @@ Both widgets can log in detail what they are doing — in particular **why a dep
 On load each widget writes its own version to the console, for example:
 
 ```
-Version public-transportDepTt: 0.0.9
-Version public-transportConnections: 0.0.12
+Version public-transportDepTt: 0.0.10
+Version public-transportConnections: 0.0.13
 ```
 
 Those lines always appear and are independent of the adapter version. Please include them when reporting a problem — they show which build of the widget is actually running in the browser. That is not a given: VIS can hold on to widget files quite stubbornly, so an old version may still be served after an adapter update. If the version does not match what you expect, force a reload with **Ctrl+F5** (macOS: ⇧⌘R).

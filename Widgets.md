@@ -143,6 +143,7 @@ Die Farben im Verbindungsdetail-Popup (Teilstrecken, Fußwege, Hinweise) stellst
 | Spalte | Inhalt |
 |--------|--------|
 | Abfahrt | Abfahrtszeit am Startbahnhof (Echtzeit) |
+| Linie | Linienname der ersten Teilstrecke (Spaltenkopf: `Line`) |
 | Verspätung (Ab) | Verspätung Abfahrt in Minuten |
 | Gleis Ab | Abfahrtsgleis; bei Gleisänderung hervorgehoben |
 | Ankunft | Ankunftszeit am Zielbahnhof (Echtzeit) |
@@ -223,16 +224,26 @@ In der Verbindungstabelle teilen sich Abfahrt und Ankunft eine Größe, ebenso d
 .pub-trans-conn-row > div:nth-child(4) { font-size: 1.3em; }   /* nur die Ankunft */
 ```
 
-> **Spaltenbreiten wachsen nicht automatisch mit.** Sie stehen als `grid-template-columns` fest in `em`. Wird eine Spalte deutlich größer gesetzt, bricht ihr Inhalt um — dann die Breite im View-CSS mitziehen, zum Beispiel:
->
-> ```css
-> .pub-trans-deptt-row.remarks,
-> .pub-trans-deptt-column-header.remarks {
->     grid-template-columns: 7em minmax(10em, 1fr) 7em 5.5em 9em;
-> }
-> ```
->
-> Zeile und Spaltenkopf müssen denselben Wert bekommen, sonst stehen die Überschriften versetzt.
+**Spaltenbreiten wachsen nicht automatisch mit.** Wird eine Spalte deutlich größer gesetzt, bricht ihr Inhalt um — dann die Breite nachziehen. Dafür gibt es je Spalte eine Variable; Spaltenkopf und Datenzeilen benutzen dieselbe, Überschrift und Inhalt bleiben also zusammen:
+
+```css
+.pub-trans-deptt-container { --pt-deptt-col-time: 90px; }
+```
+
+Die Standardwerte rechnen aus der Grundschriftgröße, zum Beispiel `calc(var(--pt-base-size) * 5.5)`. Wer dieses Mitwachsen behalten und nur den Faktor ändern will, schreibt es genauso:
+
+```css
+.pub-trans-deptt-container { --pt-deptt-col-time: calc(var(--pt-base-size) * 7); }
+```
+
+| Widget | Variablen (in Spaltenreihenfolge) |
+|---|---|
+| Abfahrtstafel | `--pt-deptt-col-time`, `--pt-deptt-col-line-min` (Mindestbreite der mitwachsenden Spalte), `--pt-deptt-col-delay`, `--pt-deptt-col-platform`, `--pt-deptt-col-info` |
+| Verbindungen | `--pt-conn-col-dep-time`, `--pt-conn-col-line`, `--pt-conn-col-dep-delay`, `--pt-conn-col-dep-platform`, `--pt-conn-col-arr-time`, `--pt-conn-col-arr-delay`, `--pt-conn-col-arr-platform`, `--pt-conn-col-transfers`, `--pt-conn-col-info` |
+
+Dazu gelten für beide Tabellen `--pt-grid-gap` (Abstand zwischen den Spalten), `--pt-grid-pad-x` / `--pt-grid-pad-y` (Innenabstand der Zeilen) und `--pt-colhead-pad-y` (Höhe des Spaltenkopfs).
+
+> **Warum die Rastermaße in px rechnen und nicht in `em`:** `em` bezieht sich immer auf die Schriftgröße **des Elements**, in dem es steht. Der Spaltenkopf ist kleiner geschrieben als die Datenzeilen — in `em` wären seine Spalten deshalb schmaler, und die Überschriften würden gegenüber ihren Spalten verrutschen (bis **1.4.2** war das so: bei 14 px Grundschrift und 700 px Breite stand „Verspätung" 23 px neben seiner Spalte). Seit **1.5.0** kommen alle Rastermaße aus `--pt-base-size` und sind damit für Kopf und Zeile derselbe absolute Wert.
 
 > **Die Schrifteinstellung in der CSS-Gruppe des VIS-Editors wirkt nicht.** Sie landet am äußeren Rahmen des Widgets, während die Tabelle ihre Größe aus `--pt-base-size` am inneren Container bezieht. Nimm das Feld „Schriftgröße" aus der Gruppe „Darstellung" oder die Variable.
 
@@ -290,6 +301,10 @@ Größen in `em` beziehen sich auf `--pt-base-size` und skalieren damit mit. Ein
 | `--pt-header-accent` | `#ffcc00` |
 | `--pt-clock-color` | `#00ff00` |
 | `--pt-clock-size` | `1.15em` |
+| `--pt-grid-gap` | `calc(var(--pt-base-size) * 0.7)` |
+| `--pt-grid-pad-x` | `calc(var(--pt-base-size) * 0.7)` |
+| `--pt-grid-pad-y` | `calc(var(--pt-base-size) * 0.7)` |
+| `--pt-colhead-pad-y` | `calc(var(--pt-base-size) * 0.6)` |
 
 **Spaltenkopf**
 
@@ -409,11 +424,30 @@ Größen in `em` beziehen sich auf `--pt-base-size` und skalieren damit mit. Ein
 | `--pt-link-hover-color` | `#ffcc00` |
 | `--pt-link-visited-color` | `#0099cc` |
 
-**Abweichender Standard nur in der Abfahrtstafel**
+**Nur Abfahrtstafel: Spaltenbreiten und abweichender Standard**
 
 | Variable | Standardwert |
 |---|---|
 | `--pt-line-size` | `1em` |
+| `--pt-deptt-col-time` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-deptt-col-line-min` | `calc(var(--pt-base-size) * 10)` |
+| `--pt-deptt-col-delay` | `calc(var(--pt-base-size) * 7)` |
+| `--pt-deptt-col-platform` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-deptt-col-info` | `calc(var(--pt-base-size) * 9)` |
+
+**Nur Verbindungstabelle: Spaltenbreiten**
+
+| Variable | Standardwert |
+|---|---|
+| `--pt-conn-col-dep-time` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-line` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-dep-delay` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-dep-platform` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-arr-time` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-arr-delay` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-arr-platform` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-transfers` | `calc(var(--pt-base-size) * 5.5)` |
+| `--pt-conn-col-info` | `calc(var(--pt-base-size) * 3.5)` |
 
 ---
 
@@ -442,8 +476,8 @@ Beide Widgets können ausführlich protokollieren, was sie tun — insbesondere,
 Gleich beim Laden schreibt jedes Widget seine eigene Version in die Konsole, etwa:
 
 ```
-Version public-transportDepTt: 0.0.9
-Version public-transportConnections: 0.0.12
+Version public-transportDepTt: 0.0.10
+Version public-transportConnections: 0.0.13
 ```
 
 Diese Zeilen erscheinen **immer** und sind unabhängig von der Adapter-Version. Bitte gib sie bei einer Fehlermeldung mit an — daran ist erkennbar, welcher Stand des Widgets tatsächlich im Browser läuft. Das ist nicht selbstverständlich: VIS hält Widget-Dateien mitunter hartnäckig im Cache, sodass nach einem Adapter-Update noch die alte Fassung ausgeliefert wird. Passt die Version nicht zur erwarteten, hilft ein erzwungenes Neuladen mit **Strg+F5** (macOS: ⇧⌘R).
