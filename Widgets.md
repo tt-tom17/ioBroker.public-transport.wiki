@@ -48,6 +48,9 @@ Die Attributgruppe **„Darstellung"** im VIS-Editor ändert Schriftgröße und 
 |-----------|-----|----------|--------------|
 | `fontSizeBase` | Zahl (0–40) | `0` | Grundschriftgröße in px; `0` = automatisch nach Widget-Breite |
 | `headerFontSize` | Zahl (0–60) | `0` | Schriftgröße der Überschrift in px; `0` = folgt der Grundschrift |
+| `timeFontSize` | Zahl (0–60) | `0` | Schriftgröße der Zeitspalte in px; `0` = Standard (1,15× Grundschrift) |
+| `lineFontSize` | Zahl (0–60) | `0` | Schriftgröße der Spalte Linie/Ziel in px (Liniensymbol und Ziel zusammen); `0` = Standard |
+| `delayFontSize` | Zahl (0–60) | `0` | Schriftgröße der Verspätungsspalte in px; `0` = Standard (wie Zeile) |
 | `ptBgColor` | Farbe | — | Hintergrund des Widgets (Fläche um die Tabelle) |
 | `ptListBgColor` | Farbe | — | Hintergrund der Tabellenfläche |
 | `ptHeaderColor` | Farbe | — | Textfarbe der Überschrift |
@@ -118,6 +121,9 @@ Dieselbe Attributgruppe **„Darstellung"** wie bei der Abfahrtstafel, nur mit e
 |-----------|-----|----------|--------------|
 | `fontSizeBaseConn` | Zahl (0–40) | `0` | Grundschriftgröße in px; `0` = automatisch nach Widget-Breite |
 | `headerFontSizeConn` | Zahl (0–60) | `0` | Schriftgröße der Überschrift in px; `0` = folgt der Grundschrift |
+| `timeFontSizeConn` | Zahl (0–60) | `0` | Schriftgröße der Zeitspalten in px (Abfahrt und Ankunft); `0` = Standard |
+| `lineFontSizeConn` | Zahl (0–60) | `0` | Schriftgröße der Linienspalte in px; `0` = Standard (1,15× Grundschrift) |
+| `delayFontSizeConn` | Zahl (0–60) | `0` | Schriftgröße der Verspätungsspalten in px; `0` = Standard (wie Zeile) |
 | `ptBgColorConn` | Farbe | — | Hintergrund des Widgets (Fläche um die Tabelle) |
 | `ptListBgColorConn` | Farbe | — | Hintergrund der Tabellenfläche |
 | `ptHeaderColorConn` | Farbe | — | Textfarbe der Überschrift |
@@ -207,6 +213,27 @@ Ohne eigene Angabe skaliert die Schrift **mit der Widget-Breite**: die Abfahrtst
 
 Reicht das nicht, trage im Feld **Schriftgröße** einen Wert in px ein. Damit ist die Automatik für dieses Widget abgeschaltet und der Wert gilt unverändert. Alle übrigen Größen sind in `em` angegeben und wachsen mit: Überschrift, Spaltenkopf, Zeit, Gleis, Linien-Symbol und die Texte im Popup.
 
+### Einzelne Spalten
+
+Für **Zeit**, **Linie** und **Verspätung** gibt es eigene Felder in der Gruppe „Darstellung" — als Variablen `--pt-time-size`, `--pt-line-size` und `--pt-delay-size`. In der Abfahrtstafel umfasst „Linie" dabei das Liniensymbol **und** den Zieltext; wer nur eines von beiden ändern will, nimmt `--pt-badge-size` bzw. `--pt-dest-size`. Für Gleis und Umstiege gibt es `--pt-platform-size` und `--pt-transfers-size`, alle übrigen Zellen folgen `--pt-row-size`.
+
+In der Verbindungstabelle teilen sich Abfahrt und Ankunft eine Größe, ebenso die beiden Gleisspalten. Einzeln geht es über die Position in der Tabellenzeile:
+
+```css
+.pub-trans-conn-row > div:nth-child(4) { font-size: 1.3em; }   /* nur die Ankunft */
+```
+
+> **Spaltenbreiten wachsen nicht automatisch mit.** Sie stehen als `grid-template-columns` fest in `em`. Wird eine Spalte deutlich größer gesetzt, bricht ihr Inhalt um — dann die Breite im View-CSS mitziehen, zum Beispiel:
+>
+> ```css
+> .pub-trans-deptt-row.remarks,
+> .pub-trans-deptt-column-header.remarks {
+>     grid-template-columns: 7em minmax(10em, 1fr) 7em 5.5em 9em;
+> }
+> ```
+>
+> Zeile und Spaltenkopf müssen denselben Wert bekommen, sonst stehen die Überschriften versetzt.
+
 > **Die Schrifteinstellung in der CSS-Gruppe des VIS-Editors wirkt nicht.** Sie landet am äußeren Rahmen des Widgets, während die Tabelle ihre Größe aus `--pt-base-size` am inneren Container bezieht. Nimm das Feld „Schriftgröße" aus der Gruppe „Darstellung" oder die Variable.
 
 ### Drei Wege, Werte zu ändern
@@ -241,7 +268,7 @@ Nur ein bestimmtes Widget — die `wid` steht im VIS-Editor in der Widget-Liste:
 
 ### Alle Variablen
 
-Größen in `em` beziehen sich auf `--pt-base-size` und skalieren damit mit. Variablen, die nur ein Widget betrifft, sind in der Beschreibungsspalte der Standardwerte vermerkt (Linie und Umstiege nur Verbindungstabelle, Ziel nur Abfahrtstafel).
+Größen in `em` beziehen sich auf `--pt-base-size` und skalieren damit mit. Einige Variablen betreffen nur ein Widget: `--pt-transfers-*` nur die Verbindungstabelle, `--pt-dest-*` nur die Abfahrtstafel, die Teilstrecken-Variablen nur das Verbindungs-Popup. Für `--pt-line-size` gilt in der Abfahrtstafel ein anderer Standardwert — siehe die letzte Tabelle.
 
 **Grundgerüst**
 
@@ -293,6 +320,7 @@ Größen in `em` beziehen sich auf `--pt-base-size` und skalieren damit mit. Var
 | `--pt-line-size` | `1.15em` |
 | `--pt-dest-color` | `#ffffff` |
 | `--pt-dest-size` | `1em` |
+| `--pt-delay-size` | `1em` |
 | `--pt-delay-ontime-color` | `#00ff00` |
 | `--pt-delay-delayed-color` | `#ff0000` |
 | `--pt-delay-cancelled-color` | `#ff0000` |
@@ -381,6 +409,11 @@ Größen in `em` beziehen sich auf `--pt-base-size` und skalieren damit mit. Var
 | `--pt-link-hover-color` | `#ffcc00` |
 | `--pt-link-visited-color` | `#0099cc` |
 
+**Abweichender Standard nur in der Abfahrtstafel**
+
+| Variable | Standardwert |
+|---|---|
+| `--pt-line-size` | `1em` |
 
 ---
 
@@ -409,8 +442,8 @@ Beide Widgets können ausführlich protokollieren, was sie tun — insbesondere,
 Gleich beim Laden schreibt jedes Widget seine eigene Version in die Konsole, etwa:
 
 ```
-Version public-transportDepTt: 0.0.8
-Version public-transportConnections: 0.0.11
+Version public-transportDepTt: 0.0.9
+Version public-transportConnections: 0.0.12
 ```
 
 Diese Zeilen erscheinen **immer** und sind unabhängig von der Adapter-Version. Bitte gib sie bei einer Fehlermeldung mit an — daran ist erkennbar, welcher Stand des Widgets tatsächlich im Browser läuft. Das ist nicht selbstverständlich: VIS hält Widget-Dateien mitunter hartnäckig im Cache, sodass nach einem Adapter-Update noch die alte Fassung ausgeliefert wird. Passt die Version nicht zur erwarteten, hilft ein erzwungenes Neuladen mit **Strg+F5** (macOS: ⇧⌘R).

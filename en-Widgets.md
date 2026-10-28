@@ -48,6 +48,9 @@ The **"Appearance"** attribute group in the VIS editor changes font size and col
 |-----------|------|---------|-------------|
 | `fontSizeBase` | Number (0–40) | `0` | Base font size in px; `0` = automatic, derived from the widget width |
 | `headerFontSize` | Number (0–60) | `0` | Headline font size in px; `0` = follows the base font size |
+| `timeFontSize` | Number (0–60) | `0` | Font size of the time column in px; `0` = standard (1.15× the base size) |
+| `lineFontSize` | Number (0–60) | `0` | Font size of the line/destination column in px (badge and destination together); `0` = standard |
+| `delayFontSize` | Number (0–60) | `0` | Font size of the delay column in px; `0` = standard (same as the row) |
 | `ptBgColor` | Colour | — | Widget background (the area around the table) |
 | `ptListBgColor` | Colour | — | Background of the table area |
 | `ptHeaderColor` | Colour | — | Headline text colour |
@@ -118,6 +121,9 @@ The same **"Appearance"** attribute group as for the departure table, just with 
 |-----------|------|---------|-------------|
 | `fontSizeBaseConn` | Number (0–40) | `0` | Base font size in px; `0` = automatic, derived from the widget width |
 | `headerFontSizeConn` | Number (0–60) | `0` | Headline font size in px; `0` = follows the base font size |
+| `timeFontSizeConn` | Number (0–60) | `0` | Font size of the time columns in px (departure and arrival); `0` = standard |
+| `lineFontSizeConn` | Number (0–60) | `0` | Font size of the line column in px; `0` = standard (1.15× the base size) |
+| `delayFontSizeConn` | Number (0–60) | `0` | Font size of the delay columns in px; `0` = standard (same as the row) |
 | `ptBgColorConn` | Colour | — | Widget background (the area around the table) |
 | `ptListBgColorConn` | Colour | — | Background of the table area |
 | `ptHeaderColorConn` | Colour | — | Headline text colour |
@@ -207,6 +213,27 @@ Without any setting the font scales **with the widget width**: the departure tab
 
 If that is not enough, enter a value in px in the **Font size** field. This turns the automatic scaling off for that widget and the value is used as it is. All other sizes are given in `em` and scale along: headline, column header, time, platform, line badge and the texts in the popup.
 
+### Individual Columns
+
+**Time**, **Line** and **Delay** have their own fields in the "Appearance" group — as variables `--pt-time-size`, `--pt-line-size` and `--pt-delay-size`. In the departure table "Line" covers the line badge **and** the destination text; to change only one of them use `--pt-badge-size` or `--pt-dest-size`. Platform and transfers have `--pt-platform-size` and `--pt-transfers-size`, every other cell follows `--pt-row-size`.
+
+In the journey table departure and arrival share one size, and so do the two platform columns. To change one of them only, address its position in the row:
+
+```css
+.pub-trans-conn-row > div:nth-child(4) { font-size: 1.3em; }   /* the arrival only */
+```
+
+> **Column widths do not grow along.** They are fixed in `em` through `grid-template-columns`. If you make a column noticeably bigger, its content wraps — adjust the width in the view CSS as well, for example:
+>
+> ```css
+> .pub-trans-deptt-row.remarks,
+> .pub-trans-deptt-column-header.remarks {
+>     grid-template-columns: 7em minmax(10em, 1fr) 7em 5.5em 9em;
+> }
+> ```
+>
+> Give the row and the column header the same value, otherwise the headings end up offset.
+
 > **The font setting in the CSS group of the VIS editor has no effect.** It is applied to the outer widget frame, while the table takes its size from `--pt-base-size` on the inner container. Use the "Font size" field of the "Appearance" group, or the variable.
 
 ### Three Ways to Change a Value
@@ -241,7 +268,7 @@ One particular widget only — the `wid` is shown in the widget list of the VIS 
 
 ### All Variables
 
-Sizes in `em` refer to `--pt-base-size` and scale with it. Variables that only concern one widget are marked as such in the default values (line and transfers: journey table only, destination: departure table only).
+Sizes in `em` refer to `--pt-base-size` and scale with it. Some variables concern one widget only: `--pt-transfers-*` the journey table, `--pt-dest-*` the departure table, and the leg variables the journey popup. For `--pt-line-size` the departure table uses a different default — see the last table.
 
 **Basics**
 
@@ -293,6 +320,7 @@ Sizes in `em` refer to `--pt-base-size` and scale with it. Variables that only c
 | `--pt-line-size` | `1.15em` |
 | `--pt-dest-color` | `#ffffff` |
 | `--pt-dest-size` | `1em` |
+| `--pt-delay-size` | `1em` |
 | `--pt-delay-ontime-color` | `#00ff00` |
 | `--pt-delay-delayed-color` | `#ff0000` |
 | `--pt-delay-cancelled-color` | `#ff0000` |
@@ -381,6 +409,11 @@ Sizes in `em` refer to `--pt-base-size` and scale with it. Variables that only c
 | `--pt-link-hover-color` | `#ffcc00` |
 | `--pt-link-visited-color` | `#0099cc` |
 
+**Different default in the departure table only**
+
+| Variable | Default |
+|---|---|
+| `--pt-line-size` | `1em` |
 
 ---
 
@@ -407,8 +440,8 @@ Both widgets can log in detail what they are doing — in particular **why a dep
 On load each widget writes its own version to the console, for example:
 
 ```
-Version public-transportDepTt: 0.0.8
-Version public-transportConnections: 0.0.11
+Version public-transportDepTt: 0.0.9
+Version public-transportConnections: 0.0.12
 ```
 
 Those lines always appear and are independent of the adapter version. Please include them when reporting a problem — they show which build of the widget is actually running in the browser. That is not a given: VIS can hold on to widget files quite stubbornly, so an old version may still be served after an adapter update. If the version does not match what you expect, force a reload with **Ctrl+F5** (macOS: ⇧⌘R).
