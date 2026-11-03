@@ -113,7 +113,7 @@ The widget displays connection options between two stops as a tabular overview. 
 
 > **From adapter version 1.5.0.** Earlier versions did not have these fields — the font size depended solely on the widget width.
 
-The same **"Appearance"** attribute group as for the departure table, just with its own field names (suffix `Conn`) and two extra colours for the *Line* and *Transfers* columns. Every field left empty (or `0` for sizes) keeps the default value.
+The same **"Appearance"** attribute group as for the departure table, just with its own field names (suffix `Conn`) and two extra colours for the *Line* and *Transfers* columns — but without a field for the destination colour, which only exists in the departure table. Every field left empty (or `0` for sizes) keeps the default value.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
@@ -488,8 +488,8 @@ Both widgets can log in detail what they are doing — in particular **why a dep
 On load each widget writes its own version to the console, for example:
 
 ```
-Version public-transportDepTt: 0.0.10
-Version public-transportConnections: 0.0.14
+Version public-transportDepTt: 0.0.11
+Version public-transportConnections: 0.0.16
 ```
 
 Those lines always appear and are independent of the adapter version. Please include them when reporting a problem — they show which build of the widget is actually running in the browser. That is not a given: VIS can hold on to widget files quite stubbornly, so an old version may still be served after an adapter update. If the version does not match what you expect, force a reload with **Ctrl+F5** (macOS: ⇧⌘R).

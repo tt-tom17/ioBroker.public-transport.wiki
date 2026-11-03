@@ -113,7 +113,7 @@ Das Widget zeigt Verbindungsoptionen zwischen zwei Stationen als tabellarische �
 
 > **Ab Adapter-Version 1.5.0.** In älteren Versionen gab es diese Felder nicht — die Schriftgröße richtete sich allein nach der Widget-Breite.
 
-Dieselbe Attributgruppe **„Darstellung"** wie bei der Abfahrtstafel, nur mit eigenen Feldnamen (Endung `Conn`) und zwei zusätzlichen Farben für die Spalten *Linie* und *Umstiege*. Jedes Feld, das leer bleibt (bei Größen: `0`), behält den Standardwert.
+Dieselbe Attributgruppe **„Darstellung"** wie bei der Abfahrtstafel, nur mit eigenen Feldnamen (Endung `Conn`) und zwei zusätzlichen Farben für die Spalten *Linie* und *Umstiege* — dafür ohne eigenes Feld für die Farbe des Fahrtziels, das es nur in der Abfahrtstafel gibt. Jedes Feld, das leer bleibt (bei Größen: `0`), behält den Standardwert.
 
 | Parameter | Typ | Standard | Beschreibung |
 |-----------|-----|----------|--------------|
@@ -490,8 +490,8 @@ Beide Widgets können ausführlich protokollieren, was sie tun — insbesondere,
 Gleich beim Laden schreibt jedes Widget seine eigene Version in die Konsole, etwa:
 
 ```
-Version public-transportDepTt: 0.0.10
-Version public-transportConnections: 0.0.14
+Version public-transportDepTt: 0.0.11
+Version public-transportConnections: 0.0.16
 ```
 
 Diese Zeilen erscheinen **immer** und sind unabhängig von der Adapter-Version. Bitte gib sie bei einer Fehlermeldung mit an — daran ist erkennbar, welcher Stand des Widgets tatsächlich im Browser läuft. Das ist nicht selbstverständlich: VIS hält Widget-Dateien mitunter hartnäckig im Cache, sodass nach einem Adapter-Update noch die alte Fassung ausgeliefert wird. Passt die Version nicht zur erwarteten, hilft ein erzwungenes Neuladen mit **Strg+F5** (macOS: ⇧⌘R).
