@@ -51,8 +51,6 @@ Die Attributgruppe **„Darstellung"** im VIS-Editor ändert Schriftgröße und 
 | `timeFontSize` | Zahl (0–60) | `0` | Schriftgröße der Zeitspalte in px; `0` = Standard (1,15× Grundschrift) |
 | `lineFontSize` | Zahl (0–60) | `0` | Schriftgröße der Spalte Linie/Ziel in px (Liniensymbol und Ziel zusammen); `0` = Standard |
 | `delayFontSize` | Zahl (0–60) | `0` | Schriftgröße der Verspätungsspalte in px; `0` = Standard (wie Zeile) |
-| `ptBgColor` | Farbe | — | Hintergrund des Widgets (Fläche um die Tabelle) |
-| `ptListBgColor` | Farbe | — | Hintergrund der Tabellenfläche |
 | `ptHeaderColor` | Farbe | — | Textfarbe der Überschrift |
 | `ptColHeadColor` | Farbe | — | Textfarbe des Spaltenkopfs |
 | `ptTimeColor` | Farbe | — | Textfarbe der Abfahrtszeit |
@@ -61,7 +59,7 @@ Die Attributgruppe **„Darstellung"** im VIS-Editor ändert Schriftgröße und 
 | `ptOntimeColor` | Farbe | — | Textfarbe bei Pünktlichkeit |
 | `ptDelayedColor` | Farbe | — | Textfarbe bei Verspätung |
 
-Alles Weitere — Linien-Symbole je Verkehrsmittel, Hinweis-Popup, Links, Scrollbalken — lässt sich über CSS-Variablen einstellen, siehe [Aussehen anpassen](#aussehen-anpassen).
+Alles Weitere — **Hintergrundfarben**, Linien-Symbole je Verkehrsmittel, Hinweis-Popup, Links, Scrollbalken — lässt sich über CSS-Variablen einstellen, siehe [Aussehen anpassen](#aussehen-anpassen).
 
 
 ### Angezeigte Spalten
@@ -124,8 +122,6 @@ Dieselbe Attributgruppe **„Darstellung"** wie bei der Abfahrtstafel, nur mit e
 | `timeFontSizeConn` | Zahl (0–60) | `0` | Schriftgröße der Zeitspalten in px (Abfahrt und Ankunft); `0` = Standard |
 | `lineFontSizeConn` | Zahl (0–60) | `0` | Schriftgröße der Linienspalte in px; `0` = Standard (1,15× Grundschrift) |
 | `delayFontSizeConn` | Zahl (0–60) | `0` | Schriftgröße der Verspätungsspalten in px; `0` = Standard (wie Zeile) |
-| `ptBgColorConn` | Farbe | — | Hintergrund des Widgets (Fläche um die Tabelle) |
-| `ptListBgColorConn` | Farbe | — | Hintergrund der Tabellenfläche |
 | `ptHeaderColorConn` | Farbe | — | Textfarbe der Überschrift |
 | `ptColHeadColorConn` | Farbe | — | Textfarbe des Spaltenkopfs |
 | `ptTimeColorConn` | Farbe | — | Textfarbe der Abfahrts- und Ankunftszeit |
@@ -246,6 +242,24 @@ Dazu gelten für beide Tabellen `--pt-grid-gap` (Abstand zwischen den Spalten), 
 > **Warum die Rastermaße in px rechnen und nicht in `em`:** `em` bezieht sich immer auf die Schriftgröße **des Elements**, in dem es steht. Der Spaltenkopf ist kleiner geschrieben als die Datenzeilen — in `em` wären seine Spalten deshalb schmaler, und die Überschriften würden gegenüber ihren Spalten verrutschen (bis **1.4.2** war das so: bei 14 px Grundschrift und 700 px Breite stand „Verspätung" 23 px neben seiner Spalte). Seit **1.5.0** kommen alle Rastermaße aus `--pt-base-size` und sind damit für Kopf und Zeile derselbe absolute Wert.
 
 > **Die Schrifteinstellung in der CSS-Gruppe des VIS-Editors wirkt nicht.** Sie landet am äußeren Rahmen des Widgets, während die Tabelle ihre Größe aus `--pt-base-size` am inneren Container bezieht. Nimm das Feld „Schriftgröße" aus der Gruppe „Darstellung" oder die Variable.
+
+> **Für Hintergrundfarben gibt es bewusst kein Feld in der Gruppe „Darstellung".** Der Hintergrund einer Tabelle besteht aus mehreren Flächen, die zusammen geändert werden müssen: die Zeilenfläche (`--pt-list-bg`), **jede zweite** Zeile (`--pt-row-alt-bg`), der Spaltenkopf (`--pt-colhead-bg`), die Zeile unter der Maus (`--pt-row-hover-bg`) und der Zeilentext (`--pt-row-color`). Wer nur eine davon setzt, bekommt ein gestreiftes Bild. `--pt-bg` (Fläche des Containers) ist dabei **ohne sichtbare Wirkung**: Überschrift und Tabellenfläche decken sie vollständig ab.
+
+Helle Tabelle, projektweit für beide Widgets:
+
+```css
+.pub-trans-deptt-container,
+.pub-trans-conn-container {
+    --pt-list-bg: #f5f5f5;
+    --pt-row-alt-bg: #e9e9e9;
+    --pt-colhead-bg: #dcdcdc;
+    --pt-row-hover-bg: #cfe3ff;
+    --pt-row-color: #222222;
+    --pt-colhead-color: #222222;
+}
+```
+
+Dazu passen meist noch die Textfarben der Spalten (`--pt-time-color`, `--pt-line-color`, `--pt-dest-color`, `--pt-platform-color`, `--pt-delay-ontime-color`) — die haben eigene Felder in der Gruppe „Darstellung".
 
 ### Drei Wege, Werte zu ändern
 

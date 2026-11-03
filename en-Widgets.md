@@ -51,8 +51,6 @@ The **"Appearance"** attribute group in the VIS editor changes font size and col
 | `timeFontSize` | Number (0–60) | `0` | Font size of the time column in px; `0` = standard (1.15× the base size) |
 | `lineFontSize` | Number (0–60) | `0` | Font size of the line/destination column in px (badge and destination together); `0` = standard |
 | `delayFontSize` | Number (0–60) | `0` | Font size of the delay column in px; `0` = standard (same as the row) |
-| `ptBgColor` | Colour | — | Widget background (the area around the table) |
-| `ptListBgColor` | Colour | — | Background of the table area |
 | `ptHeaderColor` | Colour | — | Headline text colour |
 | `ptColHeadColor` | Colour | — | Column header text colour |
 | `ptTimeColor` | Colour | — | Departure time colour |
@@ -124,8 +122,6 @@ The same **"Appearance"** attribute group as for the departure table, just with 
 | `timeFontSizeConn` | Number (0–60) | `0` | Font size of the time columns in px (departure and arrival); `0` = standard |
 | `lineFontSizeConn` | Number (0–60) | `0` | Font size of the line column in px; `0` = standard (1.15× the base size) |
 | `delayFontSizeConn` | Number (0–60) | `0` | Font size of the delay columns in px; `0` = standard (same as the row) |
-| `ptBgColorConn` | Colour | — | Widget background (the area around the table) |
-| `ptListBgColorConn` | Colour | — | Background of the table area |
 | `ptHeaderColorConn` | Colour | — | Headline text colour |
 | `ptColHeadColorConn` | Colour | — | Column header text colour |
 | `ptTimeColorConn` | Colour | — | Colour of the departure and arrival times |
@@ -246,6 +242,24 @@ Both tables additionally use `--pt-grid-gap` (space between the columns), `--pt-
 > **Why the grid is computed in px and not in `em`:** `em` always refers to the font size of the element it appears in. The column header is set smaller than the data rows — in `em` its columns would therefore be narrower, and the headings would end up offset from their columns (which is what happened up to **1.4.2**: at a 14 px base font and 700 px width, "Verspätung" stood 23 px beside its column). Since **1.5.0** all grid measures come from `--pt-base-size` and are thus the same absolute value for header and rows.
 
 > **The font setting in the CSS group of the VIS editor has no effect.** It is applied to the outer widget frame, while the table takes its size from `--pt-base-size` on the inner container. Use the "Font size" field of the "Appearance" group, or the variable.
+
+> **There is deliberately no field for background colours in the "Appearance" group.** The background of a table is made up of several surfaces that have to be changed together: the row area (`--pt-list-bg`), **every second** row (`--pt-row-alt-bg`), the column header (`--pt-colhead-bg`), the row under the mouse (`--pt-row-hover-bg`) and the row text (`--pt-row-color`). Setting only one of them leaves you with a striped table. `--pt-bg` (the container area) has **no visible effect** at all: the headline and the table area cover it completely.
+
+A light table, project-wide for both widgets:
+
+```css
+.pub-trans-deptt-container,
+.pub-trans-conn-container {
+    --pt-list-bg: #f5f5f5;
+    --pt-row-alt-bg: #e9e9e9;
+    --pt-colhead-bg: #dcdcdc;
+    --pt-row-hover-bg: #cfe3ff;
+    --pt-row-color: #222222;
+    --pt-colhead-color: #222222;
+}
+```
+
+You will usually want to adjust the column text colours as well (`--pt-time-color`, `--pt-line-color`, `--pt-dest-color`, `--pt-platform-color`, `--pt-delay-ontime-color`) — those do have their own fields in the "Appearance" group.
 
 ### Three Ways to Change a Value
 
