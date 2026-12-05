@@ -12,12 +12,28 @@ The left side shows all configured stops in a list. Each entry displays the stop
 
 ### Adding a Stop
 
-Click **"Add stop"** to open the station search dialog:
+Click **"Add stop"** to open the station search dialog. It offers two tabs: **By name** and **Nearby**.
+
+#### By name
 
 - **Minimum characters:** 2 characters must be entered before the search triggers
 - The search uses the currently configured transport service
 - Results show the name and ID of matching stops
 - Clicking a stop selects it and closes the dialog
+
+#### Nearby (from 1.6.0)
+
+The **"Nearby"** tab finds every stop around a point and shows a map (OpenStreetMap) for picking it. This is the easier route whenever the exact stop name is unknown — the bus stop around the corner, for instance.
+
+- **Clicking the map** sets the centre and starts the search right away
+- Stops that were found appear as **red dots**, the configured radius as a blue circle
+- The search field above the map looks up **places and addresses** (type a name, press Enter): pick the centre from the hit list and the map moves there
+- **Radius (m):** 1000 m by default. The circle follows any change immediately; press **"Search"** to run the search again
+- **Latitude/Longitude:** show the current centre and can also be filled in by hand
+- **"Location"** takes the coordinates from the ioBroker system settings; they are pre-filled when the dialog opens
+- Each entry in the result list carries its **distance** (straight line)
+
+> **Note:** How many stops the radius search returns depends heavily on the selected service. MOTIS and the EFA/TRIAS services usually know local bus and ferry stops as well, while the HAFAS profiles often only return the railway station in smaller places. If a radius search finds little, another service is worth a try (see [Services](en-Services)).
 
 <img alt='Station search dialog' src='Pictures/abfahrten/stationssuche-dialog.png' width="30%">
 

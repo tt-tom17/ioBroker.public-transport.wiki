@@ -47,6 +47,7 @@ Startstation der Verbindung. Das Textfeld zeigt den Stationsnamen an (schreibges
 Über den Button **„Startstation auswählen"** (bzw. **„Startstation ändern"** wenn bereits gesetzt) öffnet sich der Stationssuche-Dialog:
 - Mindestzeichen: 2
 - Suche verwendet den konfigurierten Transportdienst
+- Ab 1.6.0 steht hier derselbe Reiter **„Umkreis"** mit Karte zur Verfügung wie bei den Abfahrten (siehe [Abfahrten](Abfahrten#umkreis-ab-160))
 
 #### Nach Station
 

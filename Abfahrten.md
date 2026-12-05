@@ -12,12 +12,28 @@ Die linke Seite zeigt alle konfigurierten Stationen in einer Liste. Jeder Eintra
 
 ### Station hinzufügen
 
-Über den Button **„Station hinzufügen"** öffnet sich der Stationssuche-Dialog:
+Über den Button **„Station hinzufügen"** öffnet sich der Stationssuche-Dialog. Er bietet zwei Reiter: **Nach Name** und **Umkreis**.
+
+#### Nach Name
 
 - **Mindestzeichen:** 2 Zeichen müssen eingegeben werden, bevor die Suche startet
 - Die Suche verwendet den aktuell konfigurierten Transportdienst
 - Suchergebnisse zeigen Name und ID der gefundenen Haltestellen
 - Per Klick auf eine Station wird sie übernommen und der Dialog geschlossen
+
+#### Umkreis (ab 1.6.0)
+
+Der Reiter **„Umkreis"** sucht alle Haltestellen rund um einen Punkt und zeigt dazu eine Karte (OpenStreetMap). Das ist der bequemere Weg, wenn der genaue Haltestellenname unbekannt ist — etwa bei der Bushaltestelle um die Ecke.
+
+- **In die Karte klicken** setzt den Mittelpunkt und startet die Suche sofort
+- Gefundene Haltestellen erscheinen als **rote Punkte**, der eingestellte Umkreis als blauer Kreis
+- Das Suchfeld über der Karte findet **Orte und Adressen** (Name eingeben, Enter): Aus der Trefferliste wird der Mittelpunkt gewählt und die Karte springt dorthin
+- **Umkreis (m):** Standard 1000 m. Änderungen zeigt der Kreis sofort; die Suche wird mit dem Knopf **„Suchen"** wiederholt
+- **Breite/Länge:** zeigen den aktuellen Mittelpunkt und können auch von Hand gefüllt werden
+- **„Standort"** übernimmt die Koordinaten aus den ioBroker-Systemeinstellungen; sie sind beim Öffnen bereits vorbelegt
+- In der Trefferliste steht hinter jedem Namen die **Entfernung** (Luftlinie)
+
+> **Hinweis:** Wie viele Haltestellen im Umkreis gefunden werden, hängt stark vom gewählten Dienst ab. MOTIS und die EFA-/TRIAS-Dienste kennen in der Regel auch lokale Bus- und Fährhaltestellen, während die HAFAS-Profile an kleinen Orten oft nur die Bahnstation liefern. Wird im Umkreis wenig gefunden, lohnt ein anderer Dienst (siehe [Dienste](Dienste)).
 
 <img alt='Stationssuche-Dialog' src='Pictures/abfahrten/stationssuche-dialog.png' width="30%">
 

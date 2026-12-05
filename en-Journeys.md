@@ -47,6 +47,7 @@ Departure stop for the journey. The text field shows the stop name (read-only); 
 Click **"Select start station"** (or **"Change start station"** if already set) to open the station search dialog:
 - Minimum characters: 2
 - Search uses the configured transport service
+- From 1.6.0 the same **"Nearby"** tab with the map is available here as for departures (see [Departures](en-Departures#nearby-from-160))
 
 #### To Station
 
